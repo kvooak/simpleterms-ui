@@ -11,7 +11,7 @@ const wrapperClasses = cn(
 
 const baseClasses = cn(
   'inline-flex items-center justify-center gap-1.5',
-  'px-3 py-2 h-9 text-sm font-medium whitespace-nowrap',
+  'px-3 py-2 h-9 touch:h-11 text-sm font-medium whitespace-nowrap',
   'hover:text-foreground',
   'focus-visible:border-ring focus-visible:ring-ring/50',
   'focus-visible:ring-1 outline-none',

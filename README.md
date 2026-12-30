@@ -1,14 +1,16 @@
 # simpleterms-ui
 
 Brutalist Win2000/IBM-inspired flat UI kit. React 19 + Tailwind v4 + Radix primitives.
-Sharp corners (`--radius: 0`), zero transitions, Gruvbox-tuned warm off-white light / charcoal dark
-themes (with the `gb-*` accent palette that flips faded/bright per theme), IBM Plex Sans typography.
+Sharp corners (`--radius: 0`), instant state changes (quiet motion is a switch, below), Gruvbox-tuned warm
+off-white light / charcoal dark themes (with the `gb-*` accent palette that flips faded/bright per theme),
+IBM Plex Sans typography.
 
-30 components: badge, button, checkbox, chip-input, collapsible, dialog, dropdown-menu,
-empty-state, field, info-popover, input, label, log-board, metadata-row, overview-popover,
-page-header, page-layout, pagination, panel, popover, select, separator, sheet, sidebar, skeleton,
-stat-card, switch, tab-nav, table, tabs, textarea, tooltip, plus the `cn()` class-merge helper
-and `useIsMobile()`.
+Components: badge, button, checkbox, checkbox-field, chip-input, collapsible, copy-button,
+copy-field, dialog, dropdown-menu, empty-state, field, info-popover, input, label, log-board,
+metadata-row, overview-popover, page-header, page-layout, page-size-select, pagination, panel,
+popover, search-input, select, separator, sheet, sidebar, skeleton, stat-card, switch, tab-nav,
+table, tabs, textarea, tooltip, plus the `cn()` class-merge helper and the hooks `useIsMobile()`,
+`usePagination()` and `useCopyToClipboard()`.
 
 ## Install
 
@@ -37,8 +39,31 @@ toggle `.dark` on `<html>`.
 ## Use
 
 ```tsx
-import { Button, StatCard, PageHeader, cn } from 'simpleterms-ui';
+import { ActionButton, CopyField, StatCard, PageHeader, cn } from 'simpleterms-ui';
 ```
+
+## Copying a line
+
+`CopyField` shows a line with its Copy button at the line's end, as one field at every width;
+`kind="command"` opens it with a `$` that is drawn and never copied. `CopyButton` is the button
+alone, for an id or a link beside other text. A press shows a tick for two seconds and tells a
+screen reader. Both try the browser's clipboard, then the older copy through a selection, and
+`CopyField` selects its line and says so when both refuse. Pass `label`, `copiedLabel` and
+`failedLabel` in the consumer's language. `useCopyToClipboard()` is the state behind them.
+
+## Tokens for a page built without the kit
+
+`simpleterms-ui/tokens.css` is plain CSS: the palette in both schemes, the two font stacks, and
+the timing of what moves (`--motion-fast`, `--motion-base`, `--motion-slow`, `--ease-out`).
+`theme.css` imports it. A page with no Tailwind and no React (a marketing site, an email) links
+that one file to take the product's values instead of keeping a copy of them by hand.
+
+## Motion
+
+By default nothing in the kit takes time: a state changes at once. `<html data-motion="quiet">`
+lets colours take `--motion-fast` (120 ms) to change and lets a dialog, a sheet, a menu or a
+tooltip arrive over `--motion-base` (180 ms). Nothing loops and nothing moves the layout. Where a
+person asks their device for less movement the kit is instant again, whatever the page set.
 
 ## Design rules
 
@@ -47,7 +72,10 @@ import { Button, StatCard, PageHeader, cn } from 'simpleterms-ui';
   `gb-orange`, `gb-gray`), which flip to bright variants under `.dark`.
 - `text-sm` body, section titles `text-sm uppercase tracking-wider text-foreground/70`.
 - Spacing: page headers `px-5 py-3`, toolbars `px-5 py-2.5`, content `px-5 py-4`.
-- No shadows (`card-elevated` is intentionally flat), no rounded corners, instant state changes.
+- No shadows (`card-elevated` is intentionally flat), no rounded corners, instant state changes
+  unless the page turns quiet motion on.
+- One focus treatment: the ring colour on the border and a 1 px ring around it.
+- A button moves down 1 px while it is pressed.
 
 ## License
 

@@ -42,7 +42,7 @@ function CheckboxField({
       data-slot="checkbox-field"
       className={cn(
         'cursor-pointer gap-2.5 font-normal transition-colors',
-        'has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60',
+        'has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50',
         isCard
           ? cn(
               'min-h-11 items-start border border-border bg-muted/20 p-3',
@@ -59,7 +59,8 @@ function CheckboxField({
         className
       )}
     >
-      <Checkbox {...checkboxProps} className={cn(isCard && 'mt-0.5', checkboxClassName)} />
+      {/* The row carries the disabled look, so the box does not fade a second time. */}
+      <Checkbox {...checkboxProps} className={cn('disabled:opacity-100', isCard && 'mt-0.5', checkboxClassName)} />
       {isCard && description !== undefined ? (
         <span className="min-w-0 space-y-0.5">
           <span className="block text-sm font-medium leading-snug">{label}</span>

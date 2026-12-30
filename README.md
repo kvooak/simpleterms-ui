@@ -5,11 +5,11 @@ Sharp corners (`--radius: 0`), instant state changes (quiet motion is a switch, 
 off-white light / charcoal dark themes (with the `gb-*` accent palette that flips faded/bright per theme),
 IBM Plex Sans typography.
 
-Components: badge, button, checkbox, checkbox-field, chip-input, collapsible, copy-button,
-copy-field, dialog, dropdown-menu, empty-state, field, info-popover, input, label, log-board,
-metadata-row, overview-popover, page-header, page-layout, page-size-select, pagination, panel,
-popover, search-input, select, separator, sheet, sidebar, skeleton, stat-card, switch, tab-nav,
-table, tabs, textarea, tooltip, plus the `cn()` class-merge helper and the hooks `useIsMobile()`,
+Components: alert, avatar, badge, button, checkbox, checkbox-field, chip-input, collapsible,
+copy-button, copy-field, dialog, dropdown-menu, empty-state, field, info-popover, input, label,
+log-board, metadata-row, overview-popover, page-header, page-layout, page-size-select, pagination,
+panel, popover, search-input, select, separator, sheet, sidebar, skeleton, stat-card, status-dot,
+switch, tab-nav, table, tabs, textarea, tooltip, plus the `cn()` class-merge helper and the hooks `useIsMobile()`,
 `usePagination()` and `useCopyToClipboard()`.
 
 ## Install
@@ -51,6 +51,21 @@ screen reader. Both try the browser's clipboard, then the older copy through a s
 `CopyField` selects its line and says so when both refuse. Pass `label`, `copiedLabel` and
 `failedLabel` in the consumer's language. `useCopyToClipboard()` is the state behind them.
 
+## People and notices
+
+`Avatar` shows a person as their initials (one, or two with `initials={2}`), in three sizes, square
+or round; a child such as an icon stands in place of the initials. `Alert` is a notice inside the
+page in four tones (`error`, `warning`, `success`, `info`), with an optional `title`, `icon` and
+`action`; an error interrupts a screen reader and the other tones wait their turn. `StatusDot`
+marks a state beside its words: filled or `hollow`, and with `pulse` for something live.
+
+## Touch screens
+
+On a screen pressed with a finger (`pointer: coarse`) every control is 44 px tall: buttons, inputs,
+selects and their options, tabs, menu items, sortable headers. A switch, a checkbox, a chip's
+remove button and an expandable row's toggle keep their size and take a 44 px press area. With a
+mouse nothing changes. The variant is `touch:` (`touch:h-11`), for a consumer's own controls too.
+
 ## Tokens for a page built without the kit
 
 `simpleterms-ui/tokens.css` is plain CSS: the palette in both schemes, the two font stacks, and
@@ -76,6 +91,12 @@ person asks their device for less movement the kit is instant again, whatever th
   unless the page turns quiet motion on.
 - One focus treatment: the ring colour on the border and a 1 px ring around it.
 - A button moves down 1 px while it is pressed.
+- One disabled look: half opacity, on every control. A wrapper that fades (a checkbox field) keeps
+  its control from fading a second time.
+- A label is `text-sm`, on its own (`Label`) and in a `Field`.
+- `Skeleton` is `h-8 w-full` unless given another size.
+- `ExpandableRow` opens on a click of the row and by its chevron, which is a button: pass
+  `expandLabel` and `collapseLabel` in the consumer's language.
 
 ## License
 

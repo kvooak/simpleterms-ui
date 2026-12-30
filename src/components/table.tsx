@@ -125,7 +125,7 @@ function SortableTableHead<K extends string>({
         }}
         className={cn(
           'inline-flex w-full items-center gap-1 px-3 py-2 uppercase tracking-wider transition-colors hover:text-foreground',
-          'outline-none focus-visible:ring-1 focus-visible:ring-ring/50',
+          'outline-none focus-visible:ring-1 focus-visible:ring-ring/50 touch:min-h-11',
           align === 'right' && 'flex-row-reverse',
           align === 'center' && 'justify-center',
           isActive && 'text-foreground'
@@ -157,12 +157,17 @@ interface ExpandableRowProps {
   detail: React.ReactNode;
   className?: string;
   detailClassName?: string;
+  /** The toggle's name while the row is closed. */
+  expandLabel?: string;
+  /** The toggle's name while the row is open. */
+  collapseLabel?: string;
 }
 
 /**
  * Master-detail row: a clickable summary row with a rotating chevron, plus a
- * full-width detail row revealed when `expanded`. Expansion state is owned by
- * the caller (controlled), so several rows can stay open at once.
+ * full-width detail row revealed when `expanded`. The chevron is a button, so
+ * the keyboard opens the row too. Expansion state is owned by the caller
+ * (controlled), so several rows can stay open at once.
  */
 function ExpandableRow({
   expanded,
@@ -172,17 +177,40 @@ function ExpandableRow({
   detail,
   className,
   detailClassName,
+  expandLabel = 'Show details',
+  collapseLabel = 'Hide details',
 }: ExpandableRowProps) {
   return (
     <>
-      <TableRow className={cn('cursor-pointer', className)} aria-expanded={expanded} onClick={onToggle}>
+      <TableRow
+        className={cn('cursor-pointer', className)}
+        data-state={expanded ? 'open' : 'closed'}
+        onClick={onToggle}
+      >
         <TableCell className="w-6 pr-0">
-          <ChevronRight
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-label={expanded ? collapseLabel : expandLabel}
+            onClick={(event) => {
+              // The row toggles on a click as well: without this a press of the button would toggle twice.
+              event.stopPropagation();
+              onToggle();
+            }}
             className={cn(
-              'size-3.5 text-muted-foreground transition-transform',
-              expanded && 'rotate-90 text-foreground'
+              'relative flex size-5 items-center justify-center outline-none',
+              'focus-visible:ring-1 focus-visible:ring-ring/50',
+              'after:absolute after:-inset-2 touch:after:-inset-3'
             )}
-          />
+          >
+            <ChevronRight
+              aria-hidden="true"
+              className={cn(
+                'size-3.5 text-muted-foreground transition-transform',
+                expanded && 'rotate-90 text-foreground'
+              )}
+            />
+          </button>
         </TableCell>
         {children}
       </TableRow>

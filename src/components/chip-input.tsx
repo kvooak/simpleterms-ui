@@ -60,7 +60,7 @@ export function ChipInput({
   return (
     <div
       className={cn(
-        'border-border bg-white dark:bg-input/30 flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-none border px-2 py-1.5 focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-1',
+        'border-border bg-white dark:bg-input/30 flex min-h-10 touch:min-h-11 w-full flex-wrap items-center gap-1.5 rounded-none border px-2 py-1.5 focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-1',
         disabled && 'pointer-events-none cursor-not-allowed opacity-50',
         className
       )}
@@ -77,7 +77,7 @@ export function ChipInput({
             onClick={() => {
               removeAt(index);
             }}
-            className="text-muted-foreground hover:text-foreground shrink-0"
+            className="text-muted-foreground hover:text-foreground relative shrink-0 touch:after:absolute touch:after:-inset-4"
             aria-label={`Remove ${value}`}
           >
             <XIcon className="size-3" />

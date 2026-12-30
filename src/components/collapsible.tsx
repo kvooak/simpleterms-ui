@@ -48,7 +48,7 @@ function CollapsibleSection({
             'flex items-center gap-1.5 w-full text-left',
             'cursor-pointer hover:bg-muted/50 dark:hover:bg-accent transition-colors',
             'outline-none focus-visible:ring-1 focus-visible:ring-ring/50',
-            'px-3 py-2',
+            'px-3 py-2 touch:min-h-11',
             triggerClassName
           )}
         >

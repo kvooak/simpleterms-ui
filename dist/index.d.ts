@@ -1,8 +1,8 @@
 import { ClassValue } from 'clsx';
-import * as class_variance_authority_types from 'class-variance-authority/types';
-import { VariantProps } from 'class-variance-authority';
 import * as React$1 from 'react';
 import { ReactNode, ComponentProps } from 'react';
+import * as class_variance_authority_types from 'class-variance-authority/types';
+import { VariantProps } from 'class-variance-authority';
 import { Checkbox as Checkbox$1, Collapsible as Collapsible$1, Dialog as Dialog$1, DropdownMenu as DropdownMenu$1, Popover as Popover$1, Label as Label$1, Separator as Separator$1, Tooltip as Tooltip$1, Switch as Switch$1, Tabs as Tabs$1 } from 'radix-ui';
 import { LucideIcon } from 'lucide-react';
 
@@ -56,9 +56,47 @@ interface UsePaginationResult {
  */
 declare function usePagination(options?: UsePaginationOptions): UsePaginationResult;
 
+type AlertTone = 'error' | 'warning' | 'success' | 'info';
+interface AlertProps extends Omit<React$1.ComponentProps<'div'>, 'title'> {
+    tone?: AlertTone;
+    /** A line in bold above the words. */
+    title?: React$1.ReactNode;
+    /** Stands before the words. */
+    icon?: React$1.ReactNode;
+    /** Stands at the end: the button that answers the notice. */
+    action?: React$1.ReactNode;
+}
+/**
+ * A notice inside the page: something failed, needs care, went well, or is worth knowing. An error interrupts a
+ * screen reader; the other tones wait their turn.
+ */
+declare function Alert({ tone, title, icon, action, className, children, ...props }: AlertProps): React$1.JSX.Element;
+
+type AvatarSize = 'sm' | 'md' | 'lg';
+type AvatarShape = 'square' | 'round';
+interface AvatarProps {
+    /** The name the initials are taken from. */
+    name: string;
+    /** One initial, or the first letters of the name's first and last words. */
+    initials?: 1 | 2;
+    /** 32, 36 or 56 px. */
+    size?: AvatarSize;
+    shape?: AvatarShape;
+    /** Colour and border. */
+    className?: string;
+    /** Shown in place of the initials: an icon for an agent, say. */
+    children?: React$1.ReactNode;
+}
+/** The first letters of a name's first and last words, or of its first word alone. */
+declare function getInitials(name: string, count: 1 | 2): string;
+/**
+ * A person as their initials. It is hidden from a screen reader: the name stands beside it wherever it is used.
+ */
+declare function Avatar({ name, initials, size, shape, className, children }: AvatarProps): React$1.JSX.Element;
+
 declare const badgeVariants: (props?: ({
-    variant?: "default" | "secondary" | "destructive" | "outline" | "success" | "warning" | "info" | "error-soft" | "warning-soft" | "caution-soft" | "retry-soft" | "info-soft" | "success-soft" | "purple-soft" | null | undefined;
-    size?: "default" | "sm" | "xs" | null | undefined;
+    variant?: "warning" | "success" | "info" | "default" | "secondary" | "destructive" | "outline" | "error-soft" | "warning-soft" | "caution-soft" | "retry-soft" | "info-soft" | "success-soft" | "purple-soft" | null | undefined;
+    size?: "sm" | "default" | "xs" | null | undefined;
 } & class_variance_authority_types.ClassProp) | undefined) => string;
 declare function Badge({ className, variant, size, asChild, ...props }: React$1.ComponentProps<'span'> & VariantProps<typeof badgeVariants> & {
     asChild?: boolean;
@@ -66,7 +104,7 @@ declare function Badge({ className, variant, size, asChild, ...props }: React$1.
 
 declare const buttonVariants: (props?: ({
     variant?: "link" | "default" | "secondary" | "destructive" | "outline" | "ghost" | null | undefined;
-    size?: "default" | "sm" | "xs" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg" | null | undefined;
+    size?: "icon" | "sm" | "lg" | "default" | "xs" | "icon-xs" | "icon-sm" | "icon-lg" | null | undefined;
 } & class_variance_authority_types.ClassProp) | undefined) => string;
 interface ActionButtonProps extends React$1.ComponentProps<'button'>, Omit<VariantProps<typeof buttonVariants>, 'variant'> {
     asChild?: boolean;
@@ -92,7 +130,7 @@ declare function StandardButton({ ref, disabled, className, ...props }: ActionBu
  */
 declare function IconButton({ ref, size, className, ...props }: ActionButtonProps): React$1.JSX.Element;
 declare const rowButtonVariants: (props?: ({
-    size?: "sm" | "lg" | "md" | null | undefined;
+    size?: "sm" | "md" | "lg" | null | undefined;
     variant?: "option" | "row" | "tile" | "bare" | null | undefined;
 } & class_variance_authority_types.ClassProp) | undefined) => string;
 interface RowButtonProps extends React$1.ComponentProps<'button'>, VariantProps<typeof rowButtonVariants> {
@@ -573,7 +611,7 @@ declare function SidebarMenu({ className, ...props }: React$1.ComponentProps<'ul
 declare function SidebarMenuItem({ className, ...props }: React$1.ComponentProps<'li'>): React$1.JSX.Element;
 declare const sidebarMenuButtonVariants: (props?: ({
     variant?: "default" | "outline" | null | undefined;
-    size?: "default" | "sm" | "lg" | null | undefined;
+    size?: "sm" | "lg" | "default" | null | undefined;
 } & class_variance_authority_types.ClassProp) | undefined) => string;
 declare function SidebarMenuButton({ asChild, isActive, variant, size, tooltip, className, ...props }: React$1.ComponentProps<'button'> & {
     asChild?: boolean;
@@ -604,6 +642,24 @@ interface StatCardProps {
     sub?: string;
 }
 declare function StatCard({ label, value, sub }: StatCardProps): React$1.JSX.Element;
+
+type StatusDotTone = 'neutral' | 'primary' | 'success' | 'warning' | 'error' | 'info';
+type StatusDotSize = 'sm' | 'md';
+interface StatusDotProps {
+    tone?: StatusDotTone;
+    /** 6 or 8 px. */
+    size?: StatusDotSize;
+    /** A ring in place of a filled dot: a state that is held, not running. */
+    hollow?: boolean;
+    /** A second dot that widens and fades behind it: something is live. Still where less movement is asked for. */
+    pulse?: boolean;
+    className?: string;
+}
+/**
+ * A dot that marks a state beside its words. The words carry the meaning, so the dot is hidden from a screen
+ * reader.
+ */
+declare function StatusDot({ tone, size, hollow, pulse, className }: StatusDotProps): React$1.JSX.Element;
 
 declare function Switch({ className, ...props }: React$1.ComponentProps<typeof Switch$1.Root>): React$1.JSX.Element;
 
@@ -679,13 +735,18 @@ interface ExpandableRowProps {
     detail: React$1.ReactNode;
     className?: string;
     detailClassName?: string;
+    /** The toggle's name while the row is closed. */
+    expandLabel?: string;
+    /** The toggle's name while the row is open. */
+    collapseLabel?: string;
 }
 /**
  * Master-detail row: a clickable summary row with a rotating chevron, plus a
- * full-width detail row revealed when `expanded`. Expansion state is owned by
- * the caller (controlled), so several rows can stay open at once.
+ * full-width detail row revealed when `expanded`. The chevron is a button, so
+ * the keyboard opens the row too. Expansion state is owned by the caller
+ * (controlled), so several rows can stay open at once.
  */
-declare function ExpandableRow({ expanded, onToggle, colSpan, children, detail, className, detailClassName, }: ExpandableRowProps): React$1.JSX.Element;
+declare function ExpandableRow({ expanded, onToggle, colSpan, children, detail, className, detailClassName, expandLabel, collapseLabel, }: ExpandableRowProps): React$1.JSX.Element;
 
 declare function Tabs({ className, ...props }: React$1.ComponentProps<typeof Tabs$1.Root>): React$1.JSX.Element;
 declare function TabsList({ className, ...props }: React$1.ComponentProps<typeof Tabs$1.List>): React$1.JSX.Element;
@@ -694,4 +755,4 @@ declare function TabsContent({ className, ...props }: React$1.ComponentProps<typ
 
 declare function Textarea({ className, ...props }: React$1.ComponentProps<'textarea'>): React$1.JSX.Element;
 
-export { ActionButton, Badge, ButtonTabNav, type CellAlign, Checkbox, CheckboxField, type CheckboxFieldProps, type CheckboxFieldVariant, ChipInput, type ChipInputProps, Collapsible, CollapsibleContent, CollapsibleSection, type CollapsibleSectionProps, CollapsibleTrigger, CopyButton, type CopyButtonProps, CopyField, type CopyFieldKind, type CopyFieldProps, type CopyLabels, CopyState, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, DropdownSelect, type DropdownSelectGroup, type DropdownSelectOption, type DropdownSelectProps, EmptyState, ExpandableRow, Field, type FieldProps, IconButton, InfoPopover, Input, Label, LinkButton, LogBoard, type LogBoardColumn, type LogBoardPaging, type LogBoardRowContext, MetadataRow, OverviewPopover, OverviewSection, OverviewStatRow, PageHeader, PageLayout, PageSizeSelect, type PageSizeSelectProps, Pagination, Panel, Popover, PopoverAnchor, PopoverClose, PopoverContent, PopoverTrigger, RowButton, SearchInput, type SearchInputProps, Separator, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, Skeleton, type SortDirection, SortableTableHead, StandardButton, StatCard, Switch, TabNav, Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, type UseCopyToClipboardOptions, type UseCopyToClipboardResult, type UsePaginationOptions, type UsePaginationResult, cn, getErrorMessage, toSlug, useCopyToClipboard, useIsMobile, usePagination, useSidebar, useSidebarActions };
+export { ActionButton, Alert, type AlertProps, type AlertTone, Avatar, type AvatarProps, type AvatarShape, type AvatarSize, Badge, ButtonTabNav, type CellAlign, Checkbox, CheckboxField, type CheckboxFieldProps, type CheckboxFieldVariant, ChipInput, type ChipInputProps, Collapsible, CollapsibleContent, CollapsibleSection, type CollapsibleSectionProps, CollapsibleTrigger, CopyButton, type CopyButtonProps, CopyField, type CopyFieldKind, type CopyFieldProps, type CopyLabels, CopyState, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, DropdownSelect, type DropdownSelectGroup, type DropdownSelectOption, type DropdownSelectProps, EmptyState, ExpandableRow, Field, type FieldProps, IconButton, InfoPopover, Input, Label, LinkButton, LogBoard, type LogBoardColumn, type LogBoardPaging, type LogBoardRowContext, MetadataRow, OverviewPopover, OverviewSection, OverviewStatRow, PageHeader, PageLayout, PageSizeSelect, type PageSizeSelectProps, Pagination, Panel, Popover, PopoverAnchor, PopoverClose, PopoverContent, PopoverTrigger, RowButton, SearchInput, type SearchInputProps, Separator, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, Skeleton, type SortDirection, SortableTableHead, StandardButton, StatCard, StatusDot, type StatusDotProps, type StatusDotSize, type StatusDotTone, Switch, TabNav, Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, type UseCopyToClipboardOptions, type UseCopyToClipboardResult, type UsePaginationOptions, type UsePaginationResult, cn, getErrorMessage, getInitials, toSlug, useCopyToClipboard, useIsMobile, usePagination, useSidebar, useSidebarActions };

@@ -5,7 +5,7 @@ import * as React from 'react';
 import { cn } from '../lib/utils';
 
 const buttonVariants = cva(
-  "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-sm font-medium transition-colors focus-visible:ring-1 aria-invalid:ring-1 [&_svg:not([class*='size-'])]:size-4 inline-flex items-center justify-center whitespace-nowrap active:translate-y-px disabled:pointer-events-none disabled:opacity-70 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none group/button select-none",
+  "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-sm font-medium transition-colors focus-visible:ring-1 aria-invalid:ring-1 [&_svg:not([class*='size-'])]:size-4 inline-flex items-center justify-center whitespace-nowrap active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none group/button select-none",
   {
     variants: {
       variant: {
@@ -21,13 +21,13 @@ const buttonVariants = cva(
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
-        default: 'h-10 gap-1.5 px-2.5 py-1 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
-        xs: "h-9 gap-1 px-2.5 py-0.5 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-10 gap-1.5 px-2.5 py-1 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3.5",
+        default: 'h-10 touch:h-11 gap-1.5 px-2.5 py-1 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
+        xs: "h-9 touch:h-11 gap-1 px-2.5 py-0.5 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-10 touch:h-11 gap-1.5 px-2.5 py-1 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3.5",
         lg: 'h-11 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3',
-        icon: 'size-10',
-        'icon-xs': "size-9 [&_svg:not([class*='size-'])]:size-3",
-        'icon-sm': 'size-10',
+        icon: 'size-10 touch:size-11',
+        'icon-xs': "size-9 touch:size-11 [&_svg:not([class*='size-'])]:size-3",
+        'icon-sm': 'size-10 touch:size-11',
         'icon-lg': 'size-11',
       },
     },
@@ -119,7 +119,7 @@ function StandardButton({ ref, disabled, className, ...props }: ActionButtonProp
       variant="outline"
       disabled={disabled}
       aria-disabled={disabled === true ? true : undefined}
-      className={cn(disabled === true && 'text-muted-foreground', className)}
+      className={className}
       {...props}
     />
   );
@@ -137,7 +137,7 @@ function IconButton({ ref, size = 'icon-sm', className, ...props }: ActionButton
 }
 
 const rowButtonVariants = cva(
-  'w-full text-left transition-colors outline-none focus-visible:ring-1 focus-visible:ring-ring/50 disabled:pointer-events-none',
+  'w-full text-left transition-colors outline-none focus-visible:ring-1 focus-visible:ring-ring/50 touch:min-h-11 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       // size is declared before variant so tile's own p-3 outranks the

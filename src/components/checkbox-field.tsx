@@ -49,7 +49,7 @@ function CheckboxField({
               'hover:bg-muted/40 hover:border-foreground/25 dark:hover:bg-accent',
               'has-[:focus-visible]:border-foreground/25 has-[:focus-visible]:bg-muted/40',
               'dark:has-[:focus-visible]:bg-accent',
-              'has-[[data-checked]]:border-primary/70 has-[[data-checked]]:bg-primary/5'
+              'has-[[data-state=checked]]:border-primary/70 has-[[data-state=checked]]:bg-primary/5'
             )
           : cn(
               'min-h-9 items-center -mx-2 px-2 py-1.5',

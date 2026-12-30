@@ -1,4 +1,5 @@
 export * from './lib/utils';
+export * from './hooks/use-copy-to-clipboard';
 export * from './hooks/use-mobile';
 export * from './hooks/use-pagination';
 export * from './components/badge';
@@ -7,6 +8,8 @@ export * from './components/checkbox';
 export * from './components/checkbox-field';
 export * from './components/chip-input';
 export * from './components/collapsible';
+export * from './components/copy-button';
+export * from './components/copy-field';
 export * from './components/dialog';
 export * from './components/dropdown-menu';
 export * from './components/empty-state';

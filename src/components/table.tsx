@@ -124,7 +124,8 @@ function SortableTableHead<K extends string>({
           onSort(sortKey);
         }}
         className={cn(
-          'inline-flex w-full items-center gap-1 px-3 py-2 transition-colors hover:text-foreground',
+          'inline-flex w-full items-center gap-1 px-3 py-2 uppercase tracking-wider transition-colors hover:text-foreground',
+          'outline-none focus-visible:ring-1 focus-visible:ring-ring/50',
           align === 'right' && 'flex-row-reverse',
           align === 'center' && 'justify-center',
           isActive && 'text-foreground'

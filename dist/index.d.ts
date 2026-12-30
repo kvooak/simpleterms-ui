@@ -13,6 +13,27 @@ declare function getErrorMessage(err: unknown, fallback: string): string;
 /** Convert a workspace name to a URL-safe slug. */
 declare function toSlug(name: string): string;
 
+/** What the last copy came to. */
+declare enum CopyState {
+    Idle = "idle",
+    Copied = "copied",
+    Failed = "failed"
+}
+interface UseCopyToClipboardOptions {
+    /** How long the state stays Copied or Failed before it returns to Idle, in ms. */
+    resetAfterMs?: number;
+}
+interface UseCopyToClipboardResult {
+    state: CopyState;
+    /** Copies the text and resolves true when the browser took it. */
+    copy: (text: string) => Promise<boolean>;
+}
+/**
+ * Copies text and says how it went for a moment: the state a Copy button shows as a tick. It tries the browser's
+ * clipboard, then the older copy through a selection, and reports Failed only when both refuse.
+ */
+declare function useCopyToClipboard({ resetAfterMs, }?: UseCopyToClipboardOptions): UseCopyToClipboardResult;
+
 declare function useIsMobile(): boolean;
 
 interface UsePaginationOptions {
@@ -44,7 +65,7 @@ declare function Badge({ className, variant, size, asChild, ...props }: React$1.
 }): React$1.JSX.Element;
 
 declare const buttonVariants: (props?: ({
-    variant?: "default" | "secondary" | "destructive" | "outline" | "link" | "ghost" | null | undefined;
+    variant?: "link" | "default" | "secondary" | "destructive" | "outline" | "ghost" | null | undefined;
     size?: "default" | "sm" | "xs" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg" | null | undefined;
 } & class_variance_authority_types.ClassProp) | undefined) => string;
 interface ActionButtonProps extends React$1.ComponentProps<'button'>, Omit<VariantProps<typeof buttonVariants>, 'variant'> {
@@ -162,6 +183,45 @@ declare function CollapsibleSection({ title, trailing, open, onOpenChange, defau
 declare const Collapsible: React$1.ForwardRefExoticComponent<Collapsible$1.CollapsibleProps & React$1.RefAttributes<HTMLDivElement>>;
 declare const CollapsibleTrigger: React$1.ForwardRefExoticComponent<Collapsible$1.CollapsibleTriggerProps & React$1.RefAttributes<HTMLButtonElement>>;
 declare const CollapsibleContent: React$1.ForwardRefExoticComponent<Collapsible$1.CollapsibleContentProps & React$1.RefAttributes<HTMLDivElement>>;
+
+interface CopyLabels {
+    /** The button's name at rest. */
+    label?: string;
+    /** Said, and shown as the button's name, once the text is copied. */
+    copiedLabel?: string;
+    /** Said when the browser would not copy. */
+    failedLabel?: string;
+}
+
+interface CopyButtonProps extends Omit<React$1.ComponentProps<typeof IconButton>, 'value' | 'children' | 'onClick'>, CopyLabels {
+    /** The text a press copies. */
+    value: string;
+    /** Called after the browser took the text. */
+    onCopied?: (value: string) => void;
+}
+/**
+ * An icon button that copies `value`. A press turns its two sheets into a tick for two seconds, and a screen
+ * reader is told what happened. The labels are plain words so that a consumer passes its own language.
+ */
+declare function CopyButton({ value, label, copiedLabel, failedLabel, onCopied, className, ...props }: CopyButtonProps): React$1.JSX.Element;
+
+type CopyFieldKind = 'text' | 'command';
+interface CopyFieldProps extends CopyLabels {
+    /** The line a press copies, shown whole: it wraps and is never cut. */
+    value: string;
+    /** 'command' opens the line with the terminal's sign, which is drawn and never copied. */
+    kind?: CopyFieldKind;
+    /** Called after the browser took the line. */
+    onCopied?: (value: string) => void;
+    /** Layout only (width, margin). */
+    className?: string;
+}
+/**
+ * A line to paste somewhere else, with its Copy button at the line's end: one field at every width, and nothing
+ * moves when the line is copied. Where the browser will not copy, the line is selected and the field says so,
+ * which leaves the keypress to the person.
+ */
+declare function CopyField({ value, kind, label, copiedLabel, failedLabel, onCopied, className, }: CopyFieldProps): React$1.JSX.Element;
 
 declare function Dialog({ ...props }: React$1.ComponentProps<typeof Dialog$1.Root>): React$1.JSX.Element;
 declare function DialogTrigger({ ...props }: React$1.ComponentProps<typeof Dialog$1.Trigger>): React$1.JSX.Element;
@@ -634,4 +694,4 @@ declare function TabsContent({ className, ...props }: React$1.ComponentProps<typ
 
 declare function Textarea({ className, ...props }: React$1.ComponentProps<'textarea'>): React$1.JSX.Element;
 
-export { ActionButton, Badge, ButtonTabNav, type CellAlign, Checkbox, CheckboxField, type CheckboxFieldProps, type CheckboxFieldVariant, ChipInput, type ChipInputProps, Collapsible, CollapsibleContent, CollapsibleSection, type CollapsibleSectionProps, CollapsibleTrigger, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, DropdownSelect, type DropdownSelectGroup, type DropdownSelectOption, type DropdownSelectProps, EmptyState, ExpandableRow, Field, type FieldProps, IconButton, InfoPopover, Input, Label, LinkButton, LogBoard, type LogBoardColumn, type LogBoardPaging, type LogBoardRowContext, MetadataRow, OverviewPopover, OverviewSection, OverviewStatRow, PageHeader, PageLayout, PageSizeSelect, type PageSizeSelectProps, Pagination, Panel, Popover, PopoverAnchor, PopoverClose, PopoverContent, PopoverTrigger, RowButton, SearchInput, type SearchInputProps, Separator, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, Skeleton, type SortDirection, SortableTableHead, StandardButton, StatCard, Switch, TabNav, Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, type UsePaginationOptions, type UsePaginationResult, cn, getErrorMessage, toSlug, useIsMobile, usePagination, useSidebar, useSidebarActions };
+export { ActionButton, Badge, ButtonTabNav, type CellAlign, Checkbox, CheckboxField, type CheckboxFieldProps, type CheckboxFieldVariant, ChipInput, type ChipInputProps, Collapsible, CollapsibleContent, CollapsibleSection, type CollapsibleSectionProps, CollapsibleTrigger, CopyButton, type CopyButtonProps, CopyField, type CopyFieldKind, type CopyFieldProps, type CopyLabels, CopyState, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, DropdownSelect, type DropdownSelectGroup, type DropdownSelectOption, type DropdownSelectProps, EmptyState, ExpandableRow, Field, type FieldProps, IconButton, InfoPopover, Input, Label, LinkButton, LogBoard, type LogBoardColumn, type LogBoardPaging, type LogBoardRowContext, MetadataRow, OverviewPopover, OverviewSection, OverviewStatRow, PageHeader, PageLayout, PageSizeSelect, type PageSizeSelectProps, Pagination, Panel, Popover, PopoverAnchor, PopoverClose, PopoverContent, PopoverTrigger, RowButton, SearchInput, type SearchInputProps, Separator, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, Skeleton, type SortDirection, SortableTableHead, StandardButton, StatCard, Switch, TabNav, Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, type UseCopyToClipboardOptions, type UseCopyToClipboardResult, type UsePaginationOptions, type UsePaginationResult, cn, getErrorMessage, toSlug, useCopyToClipboard, useIsMobile, usePagination, useSidebar, useSidebarActions };

@@ -28,6 +28,8 @@ export * from './components/page-size-select';
 export * from './components/pagination';
 export * from './components/panel';
 export * from './components/popover';
+export * from './components/radio-field';
+export * from './components/radio-group';
 export * from './components/search-input';
 export * from './components/select';
 export * from './components/separator';

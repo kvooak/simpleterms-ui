@@ -3,7 +3,7 @@ import * as React$1 from 'react';
 import { ReactNode, ComponentProps } from 'react';
 import * as class_variance_authority_types from 'class-variance-authority/types';
 import { VariantProps } from 'class-variance-authority';
-import { Checkbox as Checkbox$1, Collapsible as Collapsible$1, Dialog as Dialog$1, DropdownMenu as DropdownMenu$1, Popover as Popover$1, Label as Label$1, Separator as Separator$1, Tooltip as Tooltip$1, Switch as Switch$1, Tabs as Tabs$1 } from 'radix-ui';
+import { Checkbox as Checkbox$1, Collapsible as Collapsible$1, Dialog as Dialog$1, DropdownMenu as DropdownMenu$1, Popover as Popover$1, Label as Label$1, RadioGroup as RadioGroup$1, Separator as Separator$1, Tooltip as Tooltip$1, Switch as Switch$1, Tabs as Tabs$1 } from 'radix-ui';
 import { LucideIcon } from 'lucide-react';
 
 /** Merge Tailwind CSS classes with clsx, resolving conflicts via tailwind-merge. */
@@ -500,6 +500,28 @@ interface PanelProps {
 }
 declare function Panel({ children, className }: PanelProps): React$1.JSX.Element;
 
+declare function RadioGroup({ className, ...props }: React$1.ComponentProps<typeof RadioGroup$1.Root>): React$1.JSX.Element;
+declare function RadioGroupItem({ className, ...props }: React$1.ComponentProps<typeof RadioGroup$1.Item>): React$1.JSX.Element;
+
+type RadioFieldVariant = 'row' | 'card';
+interface RadioFieldProps extends Omit<React$1.ComponentProps<typeof RadioGroupItem>, 'className'> {
+    /** Primary label text. */
+    label: React$1.ReactNode;
+    /** Optional secondary line under the label, in either variant. */
+    description?: React$1.ReactNode;
+    /** 'row' (default) is an inline row; 'card' is a bordered tile. */
+    variant?: RadioFieldVariant;
+    /** Class applied to the clickable wrapper (the whole row). */
+    className?: string;
+    /** Class applied to the radio itself. */
+    radioClassName?: string;
+}
+/**
+ * A radio paired with its label as a single clickable target, for use inside a `RadioGroup`. The text of the
+ * wrapping `<label>`, the description included, is the radio's accessible name.
+ */
+declare function RadioField({ label, description, variant, className, radioClassName, ...radioProps }: RadioFieldProps): React$1.JSX.Element;
+
 interface SearchInputProps {
     value: string;
     onChange: (value: string) => void;
@@ -755,4 +777,4 @@ declare function TabsContent({ className, ...props }: React$1.ComponentProps<typ
 
 declare function Textarea({ className, ...props }: React$1.ComponentProps<'textarea'>): React$1.JSX.Element;
 
-export { ActionButton, Alert, type AlertProps, type AlertTone, Avatar, type AvatarProps, type AvatarShape, type AvatarSize, Badge, ButtonTabNav, type CellAlign, Checkbox, CheckboxField, type CheckboxFieldProps, type CheckboxFieldVariant, ChipInput, type ChipInputProps, Collapsible, CollapsibleContent, CollapsibleSection, type CollapsibleSectionProps, CollapsibleTrigger, CopyButton, type CopyButtonProps, CopyField, type CopyFieldKind, type CopyFieldProps, type CopyLabels, CopyState, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, DropdownSelect, type DropdownSelectGroup, type DropdownSelectOption, type DropdownSelectProps, EmptyState, ExpandableRow, Field, type FieldProps, IconButton, InfoPopover, Input, Label, LinkButton, LogBoard, type LogBoardColumn, type LogBoardPaging, type LogBoardRowContext, MetadataRow, OverviewPopover, OverviewSection, OverviewStatRow, PageHeader, PageLayout, PageSizeSelect, type PageSizeSelectProps, Pagination, Panel, Popover, PopoverAnchor, PopoverClose, PopoverContent, PopoverTrigger, RowButton, SearchInput, type SearchInputProps, Separator, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, Skeleton, type SortDirection, SortableTableHead, StandardButton, StatCard, StatusDot, type StatusDotProps, type StatusDotSize, type StatusDotTone, Switch, TabNav, Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, type UseCopyToClipboardOptions, type UseCopyToClipboardResult, type UsePaginationOptions, type UsePaginationResult, cn, getErrorMessage, getInitials, toSlug, useCopyToClipboard, useIsMobile, usePagination, useSidebar, useSidebarActions };
+export { ActionButton, Alert, type AlertProps, type AlertTone, Avatar, type AvatarProps, type AvatarShape, type AvatarSize, Badge, ButtonTabNav, type CellAlign, Checkbox, CheckboxField, type CheckboxFieldProps, type CheckboxFieldVariant, ChipInput, type ChipInputProps, Collapsible, CollapsibleContent, CollapsibleSection, type CollapsibleSectionProps, CollapsibleTrigger, CopyButton, type CopyButtonProps, CopyField, type CopyFieldKind, type CopyFieldProps, type CopyLabels, CopyState, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, DropdownSelect, type DropdownSelectGroup, type DropdownSelectOption, type DropdownSelectProps, EmptyState, ExpandableRow, Field, type FieldProps, IconButton, InfoPopover, Input, Label, LinkButton, LogBoard, type LogBoardColumn, type LogBoardPaging, type LogBoardRowContext, MetadataRow, OverviewPopover, OverviewSection, OverviewStatRow, PageHeader, PageLayout, PageSizeSelect, type PageSizeSelectProps, Pagination, Panel, Popover, PopoverAnchor, PopoverClose, PopoverContent, PopoverTrigger, RadioField, type RadioFieldProps, type RadioFieldVariant, RadioGroup, RadioGroupItem, RowButton, SearchInput, type SearchInputProps, Separator, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, Skeleton, type SortDirection, SortableTableHead, StandardButton, StatCard, StatusDot, type StatusDotProps, type StatusDotSize, type StatusDotTone, Switch, TabNav, Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, type UseCopyToClipboardOptions, type UseCopyToClipboardResult, type UsePaginationOptions, type UsePaginationResult, cn, getErrorMessage, getInitials, toSlug, useCopyToClipboard, useIsMobile, usePagination, useSidebar, useSidebarActions };

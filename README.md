@@ -8,7 +8,7 @@ IBM Plex Sans typography.
 Components: alert, avatar, badge, button, checkbox, checkbox-field, chip-input, collapsible,
 copy-button, copy-field, dialog, dropdown-menu, empty-state, field, info-popover, input, label,
 log-board, metadata-row, overview-popover, page-header, page-layout, page-size-select, pagination,
-panel, popover, search-input, select, separator, sheet, sidebar, skeleton, stat-card, status-dot,
+panel, popover, radio-field, radio-group, search-input, select, separator, sheet, sidebar, skeleton, stat-card, status-dot,
 switch, tab-nav, table, tabs, textarea, tooltip, plus the `cn()` class-merge helper and the hooks `useIsMobile()`,
 `usePagination()` and `useCopyToClipboard()`.
 
@@ -59,10 +59,24 @@ page in four tones (`error`, `warning`, `success`, `info`), with an optional `ti
 `action`; an error interrupts a screen reader and the other tones wait their turn. `StatusDot`
 marks a state beside its words: filled or `hollow`, and with `pulse` for something live.
 
+## One of several
+
+`RadioGroup` holds the chosen `value` and is one tab stop, where the arrow keys move and choose. In it,
+`RadioField` is a choice with its label as one clickable row, or a bordered tile with `variant="card"`,
+and an optional `description` under the label in either. `RadioGroupItem` is the round control alone:
+give it an `id` and a `Label`. Name the group with `aria-label` or `aria-labelledby`.
+
+```tsx
+<RadioGroup aria-label="Plan" value={plan} onValueChange={setPlan}>
+  <RadioField value="free" label="Free" />
+  <RadioField value="team" label="Team" description="For up to ten people" />
+</RadioGroup>
+```
+
 ## Touch screens
 
 On a screen pressed with a finger (`pointer: coarse`) every control is 44 px tall: buttons, inputs,
-selects and their options, tabs, menu items, sortable headers. A switch, a checkbox, a chip's
+selects and their options, tabs, menu items, sortable headers. A switch, a checkbox, a radio, a chip's
 remove button and an expandable row's toggle keep their size and take a 44 px press area. With a
 mouse nothing changes. The variant is `touch:` (`touch:h-11`), for a consumer's own controls too.
 

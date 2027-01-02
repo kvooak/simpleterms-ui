@@ -84,7 +84,7 @@ export function OverviewPopover({
           {badge !== undefined && <span className="text-muted-foreground tabular-nums">{badge}</span>}
         </StandardButton>
       </PopoverTrigger>
-      <PopoverContent align={align} className={cn('w-72 p-0', contentClassName)}>
+      <PopoverContent aria-label={label} align={align} className={cn('w-72 p-0', contentClassName)}>
         {children}
       </PopoverContent>
     </Popover>

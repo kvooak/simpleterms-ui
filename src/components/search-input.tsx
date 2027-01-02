@@ -15,6 +15,8 @@ interface SearchInputProps {
   className?: string;
   /** When set, debounces the onChange callback by this many ms. Input stays responsive. */
   debounceMs?: number;
+  /** The name of the button that empties the field. */
+  clearLabel?: string;
 }
 
 /**
@@ -30,6 +32,7 @@ function SearchInput({
   placeholder,
   className,
   debounceMs,
+  clearLabel = 'Clear search',
 }: SearchInputProps & { ref?: React.Ref<HTMLInputElement> }) {
   const debounced = debounceMs !== undefined && debounceMs > 0;
 
@@ -95,8 +98,13 @@ function SearchInput({
         className="pl-8 pr-8"
       />
       {displayValue !== '' && (
-        <IconButton onClick={handleClear} size="icon-sm" className="absolute right-1 top-1/2 -translate-y-1/2">
-          <X />
+        <IconButton
+          onClick={handleClear}
+          size="icon-sm"
+          aria-label={clearLabel}
+          className="absolute right-1 top-1/2 -translate-y-1/2"
+        >
+          <X aria-hidden="true" />
         </IconButton>
       )}
     </div>

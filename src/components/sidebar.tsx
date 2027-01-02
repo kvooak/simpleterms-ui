@@ -496,9 +496,13 @@ function SidebarMenuButton({
   const Comp = asChild ? Slot.Root : 'button';
   const { isMobile, state } = useSidebar();
 
+  // The rail of icons hides the words, so the tooltip's text names the button there.
+  const railName = state === 'collapsed' && !isMobile && typeof tooltip === 'string' ? tooltip : undefined;
+
   const button = (
     <Comp
       data-slot="sidebar-menu-button"
+      aria-label={railName}
       data-sidebar="menu-button"
       data-size={size}
       data-active={isActive}

@@ -28,7 +28,7 @@ export function InfoPopover({ children, label = 'Info', align = 'end', className
           <Info className="size-4" />
         </IconButton>
       </PopoverTrigger>
-      <PopoverContent align={align} className={cn('w-80', className)}>
+      <PopoverContent aria-label={label} align={align} className={cn('w-80', className)}>
         {children}
       </PopoverContent>
     </Popover>

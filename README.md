@@ -112,6 +112,45 @@ person asks their device for less movement the kit is instant again, whatever th
 - `ExpandableRow` opens on a click of the row and by its chevron, which is a button: pass
   `expandLabel` and `collapseLabel` in the consumer's language.
 
+## The second look
+
+The rules above are the classic look, which a page gets when it asks for nothing. `<html data-look="next">`
+switches every component to the second look: rounded corners, neutral stone greys with white cards, one soft
+shadow for what floats over the page, no capitals. It works beside `.dark`. Without the attribute, or with
+another value, nothing differs from the classic look.
+
+```html
+<html data-look="next" class="dark">
+```
+
+What differs in a value is a token of `tokens.css`, with a Tailwind utility where a component needs one:
+
+| Token | Utility | Classic | Next |
+| --- | --- | --- | --- |
+| `--shape-control` | `rounded-control` | `0px` | `12px` |
+| `--shape-card` | `rounded-card` | `0px` | `18px` |
+| `--shape-sheet` | `rounded-t-sheet` and the other sides | `0px` | `24px` |
+| `--shape-pill` | `rounded-pill` | `0px` | `999px` |
+| `--shape-mark` | `rounded-mark` | `0px` | `6px` |
+| `--depth-float` | `shadow-float` | nothing | a soft shadow, and a hairline in the dark |
+| `--primary-soft` | `bg-primary-soft` | the value of `--accent` | a tint of the accent, for what is chosen |
+
+The colour tokens keep their names and take new values, all but the accent, the chart colours, `--signal-*` and
+`--gb-*`. `--input` is the outline of a field there, at 3 to 1 against a card, so do not fill a surface with it.
+
+What differs in structure takes the `next:` variant, for a consumer's own components too:
+
+```tsx
+<h3 className="uppercase tracking-wider next:normal-case next:tracking-normal">Members</h3>
+```
+
+- A caller's class replaces a token's (`rounded-full` on a button), and it does not replace a `next:` class.
+- A box that a child fills to its corner gives the child `rounded-[calc(var(--shape-card)-1px)]`, inside its border.
+- Focus is a 2 px outline in the text colour, 2 px away, on everything that takes focus, in place of the ring.
+  Where the box around a control cuts at its edge, `next:-outline-offset-2!` draws it inside the control.
+- Coloured words on a tint of their own hue (a soft badge, an alert) are drawn towards the text colour, to
+  read at 4.5 to 1.
+
 ## License
 
 MIT

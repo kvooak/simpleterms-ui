@@ -532,12 +532,14 @@ interface SearchInputProps {
     className?: string;
     /** When set, debounces the onChange callback by this many ms. Input stays responsive. */
     debounceMs?: number;
+    /** The name of the button that empties the field. */
+    clearLabel?: string;
 }
 /**
  * Standard search box: search icon, clearable input, optional debounce. The
  * canonical filter/search control across toolbars and list views.
  */
-declare function SearchInput({ ref, value, onChange, onChangeImmediate, onSubmit, placeholder, className, debounceMs, }: SearchInputProps & {
+declare function SearchInput({ ref, value, onChange, onChangeImmediate, onSubmit, placeholder, className, debounceMs, clearLabel, }: SearchInputProps & {
     ref?: React$1.Ref<HTMLInputElement>;
 }): React$1.JSX.Element;
 

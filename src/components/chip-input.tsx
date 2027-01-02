@@ -1,6 +1,7 @@
 import { XIcon } from 'lucide-react';
 import * as React from 'react';
 import { cn } from '../lib/utils';
+import { NEXT_FIELD } from './next-look-parts';
 
 export interface ChipInputProps {
   /** Current list of values, rendered as removable chips. */
@@ -59,8 +60,10 @@ export function ChipInput({
 
   return (
     <div
+      data-slot="chip-input"
       className={cn(
-        'border-border bg-white dark:bg-input/30 flex min-h-10 touch:min-h-11 w-full flex-wrap items-center gap-1.5 rounded-none border px-2 py-1.5 focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-1',
+        'border-border bg-white dark:bg-input/30 flex min-h-10 touch:min-h-11 w-full flex-wrap items-center gap-1.5 rounded-control border px-2 py-1.5 focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-1',
+        NEXT_FIELD,
         disabled && 'pointer-events-none cursor-not-allowed opacity-50',
         className
       )}
@@ -68,7 +71,7 @@ export function ChipInput({
       {values.map((value, index) => (
         <span
           key={value}
-          className="bg-secondary text-secondary-foreground inline-flex items-center gap-1 rounded-none px-1.5 py-0.5 text-sm font-medium"
+          className="bg-secondary text-secondary-foreground inline-flex items-center gap-1 rounded-control px-1.5 py-0.5 text-sm font-medium"
         >
           <span className="break-all">{value}</span>
           <button
@@ -77,7 +80,7 @@ export function ChipInput({
             onClick={() => {
               removeAt(index);
             }}
-            className="text-muted-foreground hover:text-foreground relative shrink-0 touch:after:absolute touch:after:-inset-4"
+            className="text-muted-foreground hover:text-foreground relative shrink-0 rounded-mark touch:after:absolute touch:after:-inset-4"
             aria-label={`Remove ${value}`}
           >
             <XIcon className="size-3" />

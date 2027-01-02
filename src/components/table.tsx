@@ -22,7 +22,7 @@ function Table({
   ...props
 }: React.ComponentProps<'table'> & { wrapperClassName?: string }) {
   return (
-    <div data-slot="table-wrapper" className={cn('w-full overflow-x-auto', wrapperClassName)}>
+    <div data-slot="table-wrapper" className={cn('w-full overflow-x-auto rounded-card', wrapperClassName)}>
       <table data-slot="table" className={cn('w-full border-collapse text-sm', className)} {...props} />
     </div>
   );
@@ -70,7 +70,7 @@ function TableHead({
     <th
       data-slot="table-head"
       className={cn(
-        'px-3 py-2 font-semibold text-xs uppercase tracking-wider text-muted-foreground whitespace-nowrap',
+        'px-3 py-2 font-semibold text-xs uppercase tracking-wider next:normal-case next:tracking-normal text-muted-foreground whitespace-nowrap',
         ALIGN_CLASS[align],
         className
       )}
@@ -124,8 +124,9 @@ function SortableTableHead<K extends string>({
           onSort(sortKey);
         }}
         className={cn(
-          'inline-flex w-full items-center gap-1 px-3 py-2 uppercase tracking-wider transition-colors hover:text-foreground',
-          'outline-none focus-visible:ring-1 focus-visible:ring-ring/50 touch:min-h-11',
+          'inline-flex w-full items-center gap-1 rounded-control px-3 py-2 uppercase tracking-wider next:normal-case next:tracking-normal',
+          'transition-colors hover:text-foreground',
+          'outline-none focus-visible:ring-1 focus-visible:ring-ring/50 next:-outline-offset-2! touch:min-h-11',
           align === 'right' && 'flex-row-reverse',
           align === 'center' && 'justify-center',
           isActive && 'text-foreground'
@@ -198,7 +199,7 @@ function ExpandableRow({
               onToggle();
             }}
             className={cn(
-              'relative flex size-5 items-center justify-center outline-none',
+              'relative flex size-5 items-center justify-center rounded-control outline-none',
               'focus-visible:ring-1 focus-visible:ring-ring/50',
               'after:absolute after:-inset-2 touch:after:-inset-3'
             )}

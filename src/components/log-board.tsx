@@ -73,7 +73,7 @@ export function LogBoard<T>({
 
   return (
     <>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto rounded-card">
         <table className={cn('w-full text-left', tableClassName)}>
           <thead>
             <tr className="border-b border-border">
@@ -81,7 +81,7 @@ export function LogBoard<T>({
                 <th
                   key={col.key}
                   className={cn(
-                    'px-3 py-2 text-xs font-medium text-muted-foreground uppercase',
+                    'px-3 py-2 text-xs font-medium text-muted-foreground uppercase next:normal-case next:tracking-normal',
                     col.align === 'right' && 'text-right',
                     col.className
                   )}

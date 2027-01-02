@@ -7,5 +7,5 @@ interface PanelProps {
 }
 
 export function Panel({ children, className }: PanelProps) {
-  return <div className={cn('bg-card border border-border p-4 card-elevated', className)}>{children}</div>;
+  return <div className={cn('bg-card rounded-card border border-border p-4 card-elevated', className)}>{children}</div>;
 }

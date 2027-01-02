@@ -18,6 +18,13 @@ interface AvatarProps {
   children?: React.ReactNode;
 }
 
+/** The corners of the square shape: a large one takes those of a card. */
+const SQUARE_CLASS: Record<AvatarSize, string> = {
+  sm: 'rounded-control',
+  md: 'rounded-control',
+  lg: 'rounded-card',
+};
+
 const SIZE_CLASS: Record<AvatarSize, string> = {
   sm: 'size-8 text-xs',
   md: 'size-9 text-sm',
@@ -45,7 +52,7 @@ function Avatar({ name, initials = 1, size = 'md', shape = 'square', className, 
       className={cn(
         'border-border bg-muted flex shrink-0 items-center justify-center border font-semibold select-none',
         SIZE_CLASS[size],
-        shape === 'round' && 'rounded-full',
+        shape === 'round' ? 'rounded-full' : SQUARE_CLASS[size],
         className
       )}
     >

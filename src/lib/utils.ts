@@ -1,5 +1,15 @@
 import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+/** Knows the corners and the shadow of theme.css, so that a caller's `rounded-full` replaces a `rounded-control`. */
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: {
+      radius: ['control', 'card', 'sheet', 'pill', 'mark'],
+      shadow: ['float'],
+    },
+  },
+});
 
 /** Merge Tailwind CSS classes with clsx, resolving conflicts via tailwind-merge. */
 export function cn(...inputs: ClassValue[]) {

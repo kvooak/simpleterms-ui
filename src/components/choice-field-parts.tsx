@@ -26,7 +26,7 @@ function ChoiceFieldShell({ slot, label, description, variant, className, childr
     <Label
       data-slot={slot}
       className={cn(
-        'cursor-pointer gap-2.5 font-normal transition-colors',
+        'cursor-pointer gap-2.5 rounded-control font-normal transition-colors',
         'has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50',
         isCard
           ? cn(
@@ -34,7 +34,8 @@ function ChoiceFieldShell({ slot, label, description, variant, className, childr
               'hover:bg-muted/40 hover:border-foreground/25 dark:hover:bg-accent',
               'has-[:focus-visible]:border-foreground/25 has-[:focus-visible]:bg-muted/40',
               'dark:has-[:focus-visible]:bg-accent',
-              'has-[[data-state=checked]]:border-primary/70 has-[[data-state=checked]]:bg-primary/5'
+              'has-[[data-state=checked]]:border-primary/70 has-[[data-state=checked]]:bg-primary/5',
+              'next:has-[[data-state=checked]]:bg-primary-soft'
             )
           : cn(
               'min-h-9 items-center -mx-2 px-2 py-1.5',

@@ -7,6 +7,10 @@ import type { CopyLabels } from './copy-parts';
 
 type CopyFieldKind = 'text' | 'command';
 
+/* The parts that reach the field's corners follow them, inside its border. */
+const BUTTON_CORNERS = 'rounded-none rounded-r-[calc(var(--shape-control)-1px)]';
+const BUTTON_CORNERS_OVER_WORDS = 'rounded-none rounded-tr-[calc(var(--shape-control)-1px)]';
+
 interface CopyFieldProps extends CopyLabels {
   /** The line a press copies, shown whole: it wraps and is never cut. */
   value: string;
@@ -59,7 +63,7 @@ function CopyField({
     <div
       data-slot="copy-field"
       data-state={state}
-      className={cn('grid grid-cols-[minmax(0,1fr)_auto] border border-border bg-background', className)}
+      className={cn('grid grid-cols-[minmax(0,1fr)_auto] rounded-control border border-border bg-background', className)}
     >
       <code className="min-w-0 self-center px-3 py-2 font-mono text-sm whitespace-pre-wrap [overflow-wrap:anywhere]">
         {kind === 'command' && (
@@ -77,6 +81,9 @@ function CopyField({
         title={name}
         onClick={handleClick}
         className={cn(
+          hasFailed ? BUTTON_CORNERS_OVER_WORDS : BUTTON_CORNERS,
+          // On a touch screen the button keeps the line's height too, so that its corners meet the field's.
+          'next:touch:h-auto next:touch:min-h-11',
           'h-auto min-h-10 w-10 self-stretch border-0 border-l border-border bg-secondary text-foreground',
           'hover:bg-foreground hover:text-background dark:hover:bg-foreground',
           'data-[state=copied]:bg-primary data-[state=copied]:text-primary-foreground'
@@ -87,7 +94,9 @@ function CopyField({
       <p
         role="status"
         className={cn(
-          hasFailed ? 'col-span-2 border-t border-border bg-secondary px-3 py-1.5 text-sm' : 'sr-only'
+          hasFailed
+            ? 'col-span-2 rounded-b-[calc(var(--shape-control)-1px)] border-t border-border bg-secondary px-3 py-1.5 text-sm'
+            : 'sr-only'
         )}
       >
         {statusWords(state, copiedLabel, failedLabel)}

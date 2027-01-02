@@ -45,7 +45,7 @@ function DialogContent({
         data-slot="dialog-content"
         aria-describedby={undefined}
         className={cn(
-          'bg-popover grid max-w-[calc(100%-2rem)] gap-4 rounded-none p-4 text-base/relaxed border border-border shadow-none sm:max-w-md fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2',
+          'bg-popover grid max-w-[calc(100%-2rem)] gap-4 rounded-card p-4 text-base/relaxed border border-border shadow-float sm:max-w-md fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2',
           className
         )}
         {...props}
@@ -69,7 +69,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="dialog-header"
       className={cn(
-        'gap-1 text-left flex flex-col border-b border-border pb-3 bg-surface-dialog-header -mx-4 -mt-4 px-4 pt-4',
+        'gap-1 rounded-t-[calc(var(--shape-card)-1px)] text-left flex flex-col border-b border-border pb-3 bg-surface-dialog-header -mx-4 -mt-4 px-4 pt-4',
         className
       )}
       {...props}
@@ -89,7 +89,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end border-t border-border pt-3 -mx-4 -mb-4 px-4 pb-4 bg-surface-dialog-header',
+        'flex flex-col-reverse gap-2 rounded-b-[calc(var(--shape-card)-1px)] sm:flex-row sm:justify-end border-t border-border pt-3 -mx-4 -mb-4 px-4 pb-4 bg-surface-dialog-header',
         className
       )}
       {...props}

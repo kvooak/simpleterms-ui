@@ -27,7 +27,7 @@ function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          'bg-popover text-popover-foreground z-50 rounded-none p-4 text-base/relaxed border border-border shadow-none origin-(--radix-popover-content-transform-origin)',
+          'bg-popover text-popover-foreground z-50 rounded-card p-4 text-base/relaxed border border-border shadow-float origin-(--radix-popover-content-transform-origin)',
           className
         )}
         {...props}

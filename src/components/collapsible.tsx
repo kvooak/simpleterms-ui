@@ -45,9 +45,9 @@ function CollapsibleSection({
           role="button"
           tabIndex={0}
           className={cn(
-            'flex items-center gap-1.5 w-full text-left',
+            'flex items-center gap-1.5 w-full rounded-control text-left',
             'cursor-pointer hover:bg-muted/50 dark:hover:bg-accent transition-colors',
-            'outline-none focus-visible:ring-1 focus-visible:ring-ring/50',
+            'outline-none focus-visible:ring-1 focus-visible:ring-ring/50 next:-outline-offset-2!',
             'px-3 py-2 touch:min-h-11',
             triggerClassName
           )}

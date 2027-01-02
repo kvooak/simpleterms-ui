@@ -1,6 +1,14 @@
 // src/lib/utils.ts
 import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+var twMerge = extendTailwindMerge({
+  extend: {
+    theme: {
+      radius: ["control", "card", "sheet", "pill", "mark"],
+      shadow: ["float"]
+    }
+  }
+});
 function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
@@ -111,13 +119,24 @@ function usePagination(options = {}) {
   return { page, pageSize, offset: page * pageSize, setPage, setPageSize, reset, pageCount };
 }
 
+// src/components/next-look-parts.ts
+var NEXT_FIELD = "next:border-input next:dark:bg-card next:disabled:bg-muted next:dark:disabled:bg-muted next:dark:aria-invalid:border-destructive";
+var NEXT_TONE_TEXT = {
+  red: "next:text-[color-mix(in_srgb,var(--gb-red)_65%,var(--foreground))]",
+  orange: "next:text-[color-mix(in_srgb,var(--gb-orange)_65%,var(--foreground))]",
+  yellow: "next:text-[color-mix(in_srgb,var(--gb-yellow)_65%,var(--foreground))]",
+  green: "next:text-[color-mix(in_srgb,var(--gb-green)_65%,var(--foreground))]",
+  blue: "next:text-[color-mix(in_srgb,var(--gb-blue)_65%,var(--foreground))]",
+  purple: "next:text-[color-mix(in_srgb,var(--gb-purple)_65%,var(--foreground))]"
+};
+
 // src/components/alert.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
 var TONE_CLASS = {
-  error: "border-gb-red/40 bg-gb-red/10 text-gb-red",
-  warning: "border-gb-yellow/40 bg-gb-yellow/10 text-gb-yellow",
-  success: "border-gb-green/40 bg-gb-green/10 text-gb-green",
-  info: "border-gb-blue/40 bg-gb-blue/10 text-gb-blue"
+  error: cn("border-gb-red/40 bg-gb-red/10 text-gb-red", NEXT_TONE_TEXT.red),
+  warning: cn("border-gb-yellow/40 bg-gb-yellow/10 text-gb-yellow", NEXT_TONE_TEXT.yellow),
+  success: cn("border-gb-green/40 bg-gb-green/10 text-gb-green", NEXT_TONE_TEXT.green),
+  info: cn("border-gb-blue/40 bg-gb-blue/10 text-gb-blue", NEXT_TONE_TEXT.blue)
 };
 function Alert({ tone = "info", title, icon, action, className, children, ...props }) {
   return /* @__PURE__ */ jsxs(
@@ -126,7 +145,7 @@ function Alert({ tone = "info", title, icon, action, className, children, ...pro
       "data-slot": "alert",
       "data-tone": tone,
       role: tone === "error" ? "alert" : "status",
-      className: cn("flex items-start gap-2 border p-2 text-sm", TONE_CLASS[tone], className),
+      className: cn("flex items-start gap-2 rounded-card border p-2 text-sm", TONE_CLASS[tone], className),
       ...props,
       children: [
         icon !== void 0 && /* @__PURE__ */ jsx("span", { className: "mt-0.5 shrink-0 [&>svg]:size-4", children: icon }),
@@ -134,7 +153,7 @@ function Alert({ tone = "info", title, icon, action, className, children, ...pro
           title !== void 0 && /* @__PURE__ */ jsx("p", { className: "font-semibold", children: title }),
           children
         ] }),
-        action !== void 0 && /* @__PURE__ */ jsx("div", { className: "shrink-0", children: action })
+        action !== void 0 && /* @__PURE__ */ jsx("div", { className: "shrink-0 next:text-foreground", children: action })
       ]
     }
   );
@@ -142,6 +161,11 @@ function Alert({ tone = "info", title, icon, action, className, children, ...pro
 
 // src/components/avatar.tsx
 import { jsx as jsx2 } from "react/jsx-runtime";
+var SQUARE_CLASS = {
+  sm: "rounded-control",
+  md: "rounded-control",
+  lg: "rounded-card"
+};
 var SIZE_CLASS = {
   sm: "size-8 text-xs",
   md: "size-9 text-sm",
@@ -161,7 +185,7 @@ function Avatar({ name, initials = 1, size = "md", shape = "square", className, 
       className: cn(
         "border-border bg-muted flex shrink-0 items-center justify-center border font-semibold select-none",
         SIZE_CLASS[size],
-        shape === "round" && "rounded-full",
+        shape === "round" ? "rounded-full" : SQUARE_CLASS[size],
         className
       ),
       children: children ?? getInitials(name, initials)
@@ -174,27 +198,27 @@ import { cva } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import { jsx as jsx3 } from "react/jsx-runtime";
 var badgeVariants = cva(
-  "gap-1 rounded-none border border-transparent font-medium [&>svg]:size-3! inline-flex items-center justify-start w-fit whitespace-nowrap shrink-0 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive overflow-hidden group/badge",
+  "gap-1 rounded-pill border border-transparent font-medium [&>svg]:size-3! inline-flex items-center justify-start w-fit whitespace-nowrap shrink-0 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive overflow-hidden group/badge",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
         secondary: "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
-        destructive: "bg-destructive text-white focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
-        outline: "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
+        destructive: "bg-destructive text-white next:dark:text-background focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+        outline: "border-border text-foreground next:border-transparent next:bg-secondary [a]:hover:bg-muted [a]:hover:text-muted-foreground",
         // Solid variants use fixed faded-Gruvbox fills + cream text — emphatic
         // and legible on either canvas. Soft variants use the flipping --gb-*
         // tint tokens (see index.css) so a single class works in both themes.
-        success: "bg-[#79740e] text-[#fbf1c7]",
-        warning: "bg-[#b57614] text-[#fbf1c7]",
+        success: "bg-[#79740e] text-[#fbf1c7] next:text-white",
+        warning: "bg-[#b57614] text-[#fbf1c7] next:text-[#141414]",
         info: "bg-[#076678] text-[#fbf1c7]",
-        "error-soft": "bg-gb-red/15 text-gb-red",
-        "warning-soft": "bg-gb-yellow/15 text-gb-yellow",
-        "caution-soft": "bg-gb-orange/15 text-gb-orange",
-        "retry-soft": "bg-gb-yellow/15 text-gb-yellow",
-        "info-soft": "bg-gb-blue/15 text-gb-blue",
-        "success-soft": "bg-gb-green/15 text-gb-green",
-        "purple-soft": "bg-gb-purple/15 text-gb-purple"
+        "error-soft": ["bg-gb-red/15 text-gb-red", NEXT_TONE_TEXT.red],
+        "warning-soft": ["bg-gb-yellow/15 text-gb-yellow", NEXT_TONE_TEXT.yellow],
+        "caution-soft": ["bg-gb-orange/15 text-gb-orange", NEXT_TONE_TEXT.orange],
+        "retry-soft": ["bg-gb-yellow/15 text-gb-yellow", NEXT_TONE_TEXT.yellow],
+        "info-soft": ["bg-gb-blue/15 text-gb-blue", NEXT_TONE_TEXT.blue],
+        "success-soft": ["bg-gb-green/15 text-gb-green", NEXT_TONE_TEXT.green],
+        "purple-soft": ["bg-gb-purple/15 text-gb-purple", NEXT_TONE_TEXT.purple]
       },
       size: {
         default: "text-base px-2 py-0.5",
@@ -233,15 +257,15 @@ import { Loader2 } from "lucide-react";
 import { Slot as Slot2 } from "radix-ui";
 import { Fragment, jsx as jsx4, jsxs as jsxs2 } from "react/jsx-runtime";
 var buttonVariants = cva2(
-  "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-sm font-medium transition-colors focus-visible:ring-1 aria-invalid:ring-1 [&_svg:not([class*='size-'])]:size-4 inline-flex items-center justify-center whitespace-nowrap active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none group/button select-none",
+  "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-control border border-transparent bg-clip-padding text-sm font-medium transition-colors focus-visible:ring-1 aria-invalid:ring-1 [&_svg:not([class*='size-'])]:size-4 inline-flex items-center justify-center whitespace-nowrap active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none group/button select-none",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
-        outline: "border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground",
+        outline: "border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground next:bg-secondary next:dark:bg-secondary next:dark:border-border next:hover:bg-border next:dark:hover:bg-border next:aria-expanded:bg-border",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost: "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground",
-        destructive: "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+        destructive: "bg-destructive text-white next:dark:text-background hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline"
       },
       size: {
@@ -336,13 +360,13 @@ var rowButtonVariants = cva2(
       },
       variant: {
         /** Plain list row: subtle hover background. */
-        row: "hover:bg-muted/40 dark:hover:bg-accent",
+        row: "hover:bg-muted/40 dark:hover:bg-accent next:-outline-offset-2!",
         /** Dropdown / combobox option. */
-        option: "text-sm hover:bg-accent",
+        option: "rounded-control text-sm hover:bg-accent next:-outline-offset-2!",
         /** Bordered settings tile / card. Carries its own p-3; size is moot. */
-        tile: "border border-border bg-muted/20 p-3 hover:bg-muted/40 dark:hover:bg-accent",
+        tile: "rounded-control border border-border bg-muted/20 p-3 hover:bg-muted/40 dark:hover:bg-accent",
         /** No hover chrome — for rows whose hover styling is group-driven. */
-        bare: ""
+        bare: "next:-outline-offset-2!"
       }
     },
     defaultVariants: { variant: "row", size: "md" }
@@ -366,7 +390,8 @@ function Checkbox({ className, checked, ...props }) {
       "data-slot": "checkbox",
       checked,
       className: cn(
-        "border-input dark:bg-input/30 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground data-[state=indeterminate]:border-primary aria-invalid:aria-checked:border-primary aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 flex size-5 min-h-5 min-w-5 items-center justify-center rounded-none border group-has-disabled/field:opacity-50 focus-visible:ring-1 aria-invalid:ring-1 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 touch:after:-inset-y-3 disabled:cursor-not-allowed disabled:opacity-50",
+        "border-input dark:bg-input/30 next:dark:bg-transparent data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground data-[state=indeterminate]:border-primary aria-invalid:aria-checked:border-primary aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 flex size-5 min-h-5 min-w-5 items-center justify-center rounded-mark border group-has-disabled/field:opacity-50 focus-visible:ring-1 aria-invalid:ring-1 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 touch:after:-inset-y-3 disabled:cursor-not-allowed disabled:opacity-50",
+        "next:dark:data-[state=indeterminate]:bg-primary",
         className
       ),
       ...props,
@@ -409,14 +434,15 @@ function ChoiceFieldShell({ slot, label, description, variant, className, childr
     {
       "data-slot": slot,
       className: cn(
-        "cursor-pointer gap-2.5 font-normal transition-colors",
+        "cursor-pointer gap-2.5 rounded-control font-normal transition-colors",
         "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
         isCard ? cn(
           "min-h-11 items-start border border-border bg-muted/20 p-3",
           "hover:bg-muted/40 hover:border-foreground/25 dark:hover:bg-accent",
           "has-[:focus-visible]:border-foreground/25 has-[:focus-visible]:bg-muted/40",
           "dark:has-[:focus-visible]:bg-accent",
-          "has-[[data-state=checked]]:border-primary/70 has-[[data-state=checked]]:bg-primary/5"
+          "has-[[data-state=checked]]:border-primary/70 has-[[data-state=checked]]:bg-primary/5",
+          "next:has-[[data-state=checked]]:bg-primary-soft"
         ) : cn(
           "min-h-9 items-center -mx-2 px-2 py-1.5",
           hasDescription && "items-start",
@@ -497,8 +523,10 @@ function ChipInput({
   return /* @__PURE__ */ jsxs4(
     "div",
     {
+      "data-slot": "chip-input",
       className: cn(
-        "border-border bg-white dark:bg-input/30 flex min-h-10 touch:min-h-11 w-full flex-wrap items-center gap-1.5 rounded-none border px-2 py-1.5 focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-1",
+        "border-border bg-white dark:bg-input/30 flex min-h-10 touch:min-h-11 w-full flex-wrap items-center gap-1.5 rounded-control border px-2 py-1.5 focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-1",
+        NEXT_FIELD,
         disabled && "pointer-events-none cursor-not-allowed opacity-50",
         className
       ),
@@ -506,7 +534,7 @@ function ChipInput({
         values.map((value, index) => /* @__PURE__ */ jsxs4(
           "span",
           {
-            className: "bg-secondary text-secondary-foreground inline-flex items-center gap-1 rounded-none px-1.5 py-0.5 text-sm font-medium",
+            className: "bg-secondary text-secondary-foreground inline-flex items-center gap-1 rounded-control px-1.5 py-0.5 text-sm font-medium",
             children: [
               /* @__PURE__ */ jsx9("span", { className: "break-all", children: value }),
               /* @__PURE__ */ jsx9(
@@ -517,7 +545,7 @@ function ChipInput({
                   onClick: () => {
                     removeAt(index);
                   },
-                  className: "text-muted-foreground hover:text-foreground relative shrink-0 touch:after:absolute touch:after:-inset-4",
+                  className: "text-muted-foreground hover:text-foreground relative shrink-0 rounded-mark touch:after:absolute touch:after:-inset-4",
                   "aria-label": `Remove ${value}`,
                   children: /* @__PURE__ */ jsx9(XIcon, { className: "size-3" })
                 }
@@ -578,9 +606,9 @@ function CollapsibleSection({
             role: "button",
             tabIndex: 0,
             className: cn(
-              "flex items-center gap-1.5 w-full text-left",
+              "flex items-center gap-1.5 w-full rounded-control text-left",
               "cursor-pointer hover:bg-muted/50 dark:hover:bg-accent transition-colors",
-              "outline-none focus-visible:ring-1 focus-visible:ring-ring/50",
+              "outline-none focus-visible:ring-1 focus-visible:ring-ring/50 next:-outline-offset-2!",
               "px-3 py-2 touch:min-h-11",
               triggerClassName
             ),
@@ -677,6 +705,8 @@ function CopyButton({
 // src/components/copy-field.tsx
 import * as React3 from "react";
 import { jsx as jsx13, jsxs as jsxs8 } from "react/jsx-runtime";
+var BUTTON_CORNERS = "rounded-none rounded-r-[calc(var(--shape-control)-1px)]";
+var BUTTON_CORNERS_OVER_WORDS = "rounded-none rounded-tr-[calc(var(--shape-control)-1px)]";
 function selectContents(node) {
   const range = document.createRange();
   range.selectNodeContents(node);
@@ -711,7 +741,7 @@ function CopyField({
     {
       "data-slot": "copy-field",
       "data-state": state,
-      className: cn("grid grid-cols-[minmax(0,1fr)_auto] border border-border bg-background", className),
+      className: cn("grid grid-cols-[minmax(0,1fr)_auto] rounded-control border border-border bg-background", className),
       children: [
         /* @__PURE__ */ jsxs8("code", { className: "min-w-0 self-center px-3 py-2 font-mono text-sm whitespace-pre-wrap [overflow-wrap:anywhere]", children: [
           kind === "command" && /* @__PURE__ */ jsx13("span", { className: "text-muted-foreground select-none", "aria-hidden": "true", children: "$ " }),
@@ -727,6 +757,9 @@ function CopyField({
             title: name,
             onClick: handleClick,
             className: cn(
+              hasFailed ? BUTTON_CORNERS_OVER_WORDS : BUTTON_CORNERS,
+              // On a touch screen the button keeps the line's height too, so that its corners meet the field's.
+              "next:touch:h-auto next:touch:min-h-11",
               "h-auto min-h-10 w-10 self-stretch border-0 border-l border-border bg-secondary text-foreground",
               "hover:bg-foreground hover:text-background dark:hover:bg-foreground",
               "data-[state=copied]:bg-primary data-[state=copied]:text-primary-foreground"
@@ -739,7 +772,7 @@ function CopyField({
           {
             role: "status",
             className: cn(
-              hasFailed ? "col-span-2 border-t border-border bg-secondary px-3 py-1.5 text-sm" : "sr-only"
+              hasFailed ? "col-span-2 rounded-b-[calc(var(--shape-control)-1px)] border-t border-border bg-secondary px-3 py-1.5 text-sm" : "sr-only"
             ),
             children: statusWords(state, copiedLabel, failedLabel)
           }
@@ -789,7 +822,7 @@ function DialogContent({
         "data-slot": "dialog-content",
         "aria-describedby": void 0,
         className: cn(
-          "bg-popover grid max-w-[calc(100%-2rem)] gap-4 rounded-none p-4 text-base/relaxed border border-border shadow-none sm:max-w-md fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2",
+          "bg-popover grid max-w-[calc(100%-2rem)] gap-4 rounded-card p-4 text-base/relaxed border border-border shadow-float sm:max-w-md fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2",
           className
         ),
         ...props,
@@ -810,7 +843,7 @@ function DialogHeader({ className, ...props }) {
     {
       "data-slot": "dialog-header",
       className: cn(
-        "gap-1 text-left flex flex-col border-b border-border pb-3 bg-surface-dialog-header -mx-4 -mt-4 px-4 pt-4",
+        "gap-1 rounded-t-[calc(var(--shape-card)-1px)] text-left flex flex-col border-b border-border pb-3 bg-surface-dialog-header -mx-4 -mt-4 px-4 pt-4",
         className
       ),
       ...props
@@ -828,7 +861,7 @@ function DialogFooter({
     {
       "data-slot": "dialog-footer",
       className: cn(
-        "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end border-t border-border pt-3 -mx-4 -mb-4 px-4 pb-4 bg-surface-dialog-header",
+        "flex flex-col-reverse gap-2 rounded-b-[calc(var(--shape-card)-1px)] sm:flex-row sm:justify-end border-t border-border pt-3 -mx-4 -mb-4 px-4 pb-4 bg-surface-dialog-header",
         className
       ),
       ...props,
@@ -883,7 +916,7 @@ function DropdownMenuContent({
       "data-slot": "dropdown-menu-content",
       sideOffset,
       className: cn(
-        "bg-popover text-popover-foreground z-50 min-w-[8rem] rounded-none p-1 border border-border shadow-none origin-(--radix-dropdown-menu-content-transform-origin)",
+        "bg-popover text-popover-foreground z-50 min-w-[8rem] rounded-card p-1 border border-border shadow-float origin-(--radix-dropdown-menu-content-transform-origin)",
         className
       ),
       ...props
@@ -902,7 +935,7 @@ function DropdownMenuItem({
       "data-slot": "dropdown-menu-item",
       "data-variant": variant,
       className: cn(
-        "relative flex cursor-default select-none items-center gap-2 rounded-none px-2 py-2 touch:min-h-11 text-base outline-hidden focus:bg-primary focus:text-primary-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default select-none items-center gap-2 rounded-control px-2 py-2 touch:min-h-11 text-base outline-hidden focus:bg-primary focus:text-primary-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive",
         inset === true && "pl-8",
         className
@@ -983,7 +1016,7 @@ function PopoverContent({
       align,
       sideOffset,
       className: cn(
-        "bg-popover text-popover-foreground z-50 rounded-none p-4 text-base/relaxed border border-border shadow-none origin-(--radix-popover-content-transform-origin)",
+        "bg-popover text-popover-foreground z-50 rounded-card p-4 text-base/relaxed border border-border shadow-float origin-(--radix-popover-content-transform-origin)",
         className
       ),
       ...props
@@ -999,7 +1032,7 @@ import { jsx as jsx19, jsxs as jsxs11 } from "react/jsx-runtime";
 function InfoPopover({ children, label = "Info", align = "end", className }) {
   return /* @__PURE__ */ jsxs11(Popover, { children: [
     /* @__PURE__ */ jsx19(PopoverTrigger, { asChild: true, children: /* @__PURE__ */ jsx19(IconButton, { title: label, "aria-label": label, children: /* @__PURE__ */ jsx19(Info, { className: "size-4" }) }) }),
-    /* @__PURE__ */ jsx19(PopoverContent, { align, className: cn("w-80", className), children })
+    /* @__PURE__ */ jsx19(PopoverContent, { "aria-label": label, align, className: cn("w-80", className), children })
   ] });
 }
 
@@ -1012,7 +1045,8 @@ function Input({ className, type, ...props }) {
       type,
       "data-slot": "input",
       className: cn(
-        "dark:bg-input/30 border-border bg-white focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-10 touch:h-11 rounded-none border px-2.5 py-1.5 text-base focus-visible:ring-1 aria-invalid:ring-1 placeholder:text-muted-foreground w-full min-w-0 outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 file:h-8 file:text-sm file:font-medium file:text-foreground file:inline-flex file:items-center file:rounded file:border-0 file:bg-muted file:px-2.5 file:mr-3 file:cursor-pointer",
+        "dark:bg-input/30 border-border bg-white focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-10 touch:h-11 rounded-control border px-2.5 py-1.5 text-base focus-visible:ring-1 aria-invalid:ring-1 placeholder:text-muted-foreground w-full min-w-0 outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 file:h-8 file:text-sm file:font-medium file:text-foreground file:inline-flex file:items-center file:rounded file:border-0 file:bg-muted file:px-2.5 file:mr-3 file:cursor-pointer",
+        NEXT_FIELD,
         className
       ),
       ...props
@@ -1098,12 +1132,12 @@ function LogBoard({
     return /* @__PURE__ */ jsx22("div", { className: "text-sm text-muted-foreground py-8 text-center", children: emptyMessage });
   }
   return /* @__PURE__ */ jsxs13(Fragment4, { children: [
-    /* @__PURE__ */ jsx22("div", { className: "overflow-x-auto", children: /* @__PURE__ */ jsxs13("table", { className: cn("w-full text-left", tableClassName), children: [
+    /* @__PURE__ */ jsx22("div", { className: "overflow-x-auto rounded-card", children: /* @__PURE__ */ jsxs13("table", { className: cn("w-full text-left", tableClassName), children: [
       /* @__PURE__ */ jsx22("thead", { children: /* @__PURE__ */ jsx22("tr", { className: "border-b border-border", children: columns.map((col) => /* @__PURE__ */ jsx22(
         "th",
         {
           className: cn(
-            "px-3 py-2 text-xs font-medium text-muted-foreground uppercase",
+            "px-3 py-2 text-xs font-medium text-muted-foreground uppercase next:normal-case next:tracking-normal",
             col.align === "right" && "text-right",
             col.className
           ),
@@ -1160,7 +1194,7 @@ function OverviewSection({
   children
 }) {
   return /* @__PURE__ */ jsxs15("div", { className: "space-y-2 border-b border-border p-3 last:border-b-0", children: [
-    title !== void 0 && /* @__PURE__ */ jsx24("div", { className: "text-sm uppercase tracking-wide text-muted-foreground", children: title }),
+    title !== void 0 && /* @__PURE__ */ jsx24("div", { className: "text-sm uppercase tracking-wide next:normal-case next:tracking-normal text-muted-foreground", children: title }),
     children
   ] });
 }
@@ -1179,7 +1213,7 @@ function OverviewPopover({
       label,
       badge !== void 0 && /* @__PURE__ */ jsx24("span", { className: "text-muted-foreground tabular-nums", children: badge })
     ] }) }),
-    /* @__PURE__ */ jsx24(PopoverContent, { align, className: cn("w-72 p-0", contentClassName), children })
+    /* @__PURE__ */ jsx24(PopoverContent, { "aria-label": label, align, className: cn("w-72 p-0", contentClassName), children })
   ] });
 }
 
@@ -1238,7 +1272,9 @@ function SelectTrigger({
     {
       "data-slot": "select-trigger",
       className: cn(
-        "border-border bg-white dark:bg-input/30 data-placeholder:text-muted-foreground dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 gap-1.5 rounded-none border h-10 touch:h-11 py-2 pr-2 pl-2.5 text-sm select-none focus-visible:ring-1 aria-invalid:ring-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4 flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "border-border bg-white dark:bg-input/30 data-placeholder:text-muted-foreground dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 gap-1.5 rounded-control border h-10 touch:h-11 py-2 pr-2 pl-2.5 text-sm select-none focus-visible:ring-1 aria-invalid:ring-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4 flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        NEXT_FIELD,
+        "next:dark:hover:bg-secondary",
         className
       ),
       ...props,
@@ -1262,7 +1298,7 @@ function SelectContent({
     {
       "data-slot": "select-content",
       className: cn(
-        "bg-popover text-popover-foreground rounded-none shadow-none relative z-50 min-w-[var(--radix-select-trigger-width)] w-max max-w-80 max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto",
+        "bg-popover text-popover-foreground rounded-card shadow-float relative z-50 min-w-[var(--radix-select-trigger-width)] w-max max-w-80 max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto",
         "border border-border",
         className
       ),
@@ -1284,7 +1320,7 @@ function SelectItem({ className, children, ...props }) {
     {
       "data-slot": "select-item",
       className: cn(
-        "focus:bg-primary focus:text-primary-foreground not-data-[variant=destructive]:focus:**:text-primary-foreground gap-2 rounded-none py-1 pr-7 pl-2 touch:min-h-11 text-sm mx-0.5 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2 relative flex w-auto cursor-default items-center outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "focus:bg-primary focus:text-primary-foreground not-data-[variant=destructive]:focus:**:text-primary-foreground gap-2 rounded-control next:-outline-offset-2! py-1 pr-7 pl-2 touch:min-h-11 text-sm mx-0.5 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2 relative flex w-auto cursor-default items-center outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       ),
       ...props,
@@ -1436,7 +1472,7 @@ function PageSizeSelect({
 // src/components/panel.tsx
 import { jsx as jsx29 } from "react/jsx-runtime";
 function Panel({ children, className }) {
-  return /* @__PURE__ */ jsx29("div", { className: cn("bg-card border border-border p-4 card-elevated", className), children });
+  return /* @__PURE__ */ jsx29("div", { className: cn("bg-card rounded-card border border-border p-4 card-elevated", className), children });
 }
 
 // src/components/radio-group.tsx
@@ -1451,7 +1487,7 @@ function RadioGroupItem({ className, ...props }) {
     {
       "data-slot": "radio-group-item",
       className: cn(
-        "border-input dark:bg-input/30 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary data-[state=checked]:border-primary aria-invalid:aria-checked:border-primary aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 flex size-5 min-h-5 min-w-5 items-center justify-center rounded-full border group-has-disabled/field:opacity-50 focus-visible:ring-1 aria-invalid:ring-1 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 touch:after:-inset-y-3 disabled:cursor-not-allowed disabled:opacity-50",
+        "border-input dark:bg-input/30 next:dark:bg-transparent data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary data-[state=checked]:border-primary aria-invalid:aria-checked:border-primary aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 flex size-5 min-h-5 min-w-5 items-center justify-center rounded-full border group-has-disabled/field:opacity-50 focus-visible:ring-1 aria-invalid:ring-1 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 touch:after:-inset-y-3 disabled:cursor-not-allowed disabled:opacity-50",
         className
       ),
       ...props,
@@ -1508,7 +1544,8 @@ function SearchInput({
   onSubmit,
   placeholder,
   className,
-  debounceMs
+  debounceMs,
+  clearLabel = "Clear search"
 }) {
   const debounced = debounceMs !== void 0 && debounceMs > 0;
   const [localValue, setLocalValue] = useState6(value);
@@ -1561,7 +1598,16 @@ function SearchInput({
         className: "pl-8 pr-8"
       }
     ),
-    displayValue !== "" && /* @__PURE__ */ jsx32(IconButton, { onClick: handleClear, size: "icon-sm", className: "absolute right-1 top-1/2 -translate-y-1/2", children: /* @__PURE__ */ jsx32(X, {}) })
+    displayValue !== "" && /* @__PURE__ */ jsx32(
+      IconButton,
+      {
+        onClick: handleClear,
+        size: "icon-sm",
+        "aria-label": clearLabel,
+        className: "absolute right-1 top-1/2 -translate-y-1/2",
+        children: /* @__PURE__ */ jsx32(X, { "aria-hidden": "true" })
+      }
+    )
   ] });
 }
 
@@ -1629,11 +1675,11 @@ function SheetContent({
       {
         "data-slot": "sheet-content",
         className: cn(
-          "bg-background fixed z-50 flex flex-col gap-4",
-          side === "right" && "inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm",
-          side === "left" && "inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm",
-          side === "top" && "inset-x-0 top-0 h-auto border-b",
-          side === "bottom" && "inset-x-0 bottom-0 h-auto border-t",
+          "bg-background shadow-float fixed z-50 flex flex-col gap-4",
+          side === "right" && "rounded-l-sheet inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm",
+          side === "left" && "rounded-r-sheet inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm",
+          side === "top" && "rounded-b-sheet inset-x-0 top-0 h-auto border-b",
+          side === "bottom" && "rounded-t-sheet inset-x-0 bottom-0 h-auto border-t",
           className
         ),
         ...props,
@@ -1684,7 +1730,7 @@ import * as React5 from "react";
 // src/components/skeleton.tsx
 import { jsx as jsx35 } from "react/jsx-runtime";
 function Skeleton({ className, ...props }) {
-  return /* @__PURE__ */ jsx35("div", { "data-slot": "skeleton", className: cn("bg-accent h-8 w-full animate-pulse rounded-md", className), ...props });
+  return /* @__PURE__ */ jsx35("div", { "data-slot": "skeleton", className: cn("bg-accent h-8 w-full animate-pulse rounded-control", className), ...props });
 }
 
 // src/components/tooltip.tsx
@@ -1711,7 +1757,7 @@ function TooltipContent({
       "data-slot": "tooltip-content",
       sideOffset,
       className: cn(
-        "bg-foreground text-background z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md px-3 py-1.5 text-sm text-balance",
+        "bg-foreground text-background z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-control shadow-float px-3 py-1.5 text-sm text-balance",
         className
       ),
       ...props,
@@ -1902,7 +1948,7 @@ function Sidebar({
                 "aria-label": "Main navigation",
                 "data-sidebar": "sidebar",
                 "data-slot": "sidebar-inner",
-                className: "bg-sidebar group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border",
+                className: "bg-sidebar group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-card group-data-[variant=floating]:border",
                 children
               }
             )
@@ -2052,7 +2098,7 @@ function SidebarGroupLabel({
       "data-slot": "sidebar-group-label",
       "data-sidebar": "group-label",
       className: cn(
-        "text-sidebar-foreground/70 ring-sidebar-ring flex h-8 shrink-0 items-center rounded-md px-2 text-sm font-medium outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+        "text-sidebar-foreground/70 ring-sidebar-ring flex h-8 shrink-0 items-center rounded-control px-2 text-sm font-medium outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
         "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
         className
       ),
@@ -2072,7 +2118,7 @@ function SidebarGroupAction({
       "data-slot": "sidebar-group-action",
       "data-sidebar": "group-action",
       className: cn(
-        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-control p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
         // Increases the hit area of the button on mobile.
         "after:absolute after:-inset-2 md:after:hidden",
         "group-data-[collapsible=icon]:hidden",
@@ -2116,12 +2162,12 @@ function SidebarMenuItem({ className, ...props }) {
   );
 }
 var sidebarMenuButtonVariants = cva3(
-  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:[&>span]:hidden [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-control p-2 text-left text-sm outline-hidden ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent next:data-[active=true]:bg-primary-soft data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:[&>span]:hidden [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-        outline: "bg-background shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]"
+        outline: "bg-background next:bg-card shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]"
       },
       size: {
         default: "h-10 touch:h-11 text-sm",
@@ -2146,10 +2192,12 @@ function SidebarMenuButton({
 }) {
   const Comp = asChild ? Slot3.Root : "button";
   const { isMobile, state } = useSidebar();
+  const railName = state === "collapsed" && !isMobile && typeof tooltip === "string" ? tooltip : void 0;
   const button = /* @__PURE__ */ jsx37(
     Comp,
     {
       "data-slot": "sidebar-menu-button",
+      "aria-label": railName,
       "data-sidebar": "menu-button",
       "data-size": size,
       "data-active": isActive,
@@ -2183,7 +2231,7 @@ function SidebarMenuAction({
       "data-slot": "sidebar-menu-action",
       "data-sidebar": "menu-action",
       className: cn(
-        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-control p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
         // Increases the hit area of the button on mobile.
         "after:absolute after:-inset-2 md:after:hidden",
         "peer-data-[size=sm]/menu-button:top-1",
@@ -2204,7 +2252,7 @@ function SidebarMenuBadge({ className, ...props }) {
       "data-slot": "sidebar-menu-badge",
       "data-sidebar": "menu-badge",
       className: cn(
-        "text-sidebar-foreground pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-sm font-medium tabular-nums select-none",
+        "text-sidebar-foreground pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 flex h-5 min-w-5 items-center justify-center rounded-pill px-1 text-sm font-medium tabular-nums select-none",
         "peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[active=true]/menu-button:text-sidebar-accent-foreground",
         "group-data-[collapsible=icon]:hidden",
         className
@@ -2226,10 +2274,10 @@ function SidebarMenuSkeleton({
     {
       "data-slot": "sidebar-menu-skeleton",
       "data-sidebar": "menu-skeleton",
-      className: cn("flex h-8 items-center gap-2 rounded-md px-2", className),
+      className: cn("flex h-8 items-center gap-2 rounded-control px-2", className),
       ...props,
       children: [
-        showIcon && /* @__PURE__ */ jsx37(Skeleton, { className: "size-4 rounded-md", "data-sidebar": "menu-skeleton-icon" }),
+        showIcon && /* @__PURE__ */ jsx37(Skeleton, { className: "size-4 rounded-control", "data-sidebar": "menu-skeleton-icon" }),
         /* @__PURE__ */ jsx37(
           Skeleton,
           {
@@ -2286,8 +2334,8 @@ function SidebarMenuSubButton({
       "data-size": size,
       "data-active": isActive,
       className: cn(
-        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground [&>svg]:text-sidebar-accent-foreground flex h-8 touch:h-11 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 outline-hidden focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
-        "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground",
+        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground [&>svg]:text-sidebar-accent-foreground flex h-8 touch:h-11 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-control px-2 outline-hidden focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+        "data-[active=true]:bg-sidebar-accent next:data-[active=true]:bg-primary-soft data-[active=true]:text-sidebar-accent-foreground",
         size === "sm" && "text-sm",
         size === "md" && "text-sm",
         "group-data-[collapsible=icon]:hidden",
@@ -2301,8 +2349,8 @@ function SidebarMenuSubButton({
 // src/components/stat-card.tsx
 import { jsx as jsx38, jsxs as jsxs23 } from "react/jsx-runtime";
 function StatCard({ label, value, sub }) {
-  return /* @__PURE__ */ jsxs23("div", { className: "border border-border bg-card px-5 py-4 card-elevated", children: [
-    /* @__PURE__ */ jsx38("div", { className: "text-sm text-muted-foreground uppercase tracking-wide", children: label }),
+  return /* @__PURE__ */ jsxs23("div", { className: "rounded-card border border-border bg-card px-5 py-4 card-elevated", children: [
+    /* @__PURE__ */ jsx38("div", { className: "text-sm text-muted-foreground uppercase tracking-wide next:normal-case next:tracking-normal", children: label }),
     /* @__PURE__ */ jsx38("div", { className: "text-2xl font-semibold mt-1", children: value }),
     sub !== void 0 && /* @__PURE__ */ jsx38("div", { className: "text-sm text-muted-foreground mt-0.5", children: sub })
   ] });
@@ -2353,7 +2401,7 @@ function Switch({ className, ...props }) {
       className: cn(
         "peer data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
         "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
-        "relative inline-flex h-5 w-9 shrink-0 items-center border border-transparent",
+        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-pill border border-transparent",
         "after:absolute after:-inset-x-1 after:-inset-y-2 touch:after:-inset-y-3",
         "transition-all outline-none",
         "disabled:cursor-not-allowed disabled:opacity-50",
@@ -2364,7 +2412,7 @@ function Switch({ className, ...props }) {
         SwitchPrimitive.Thumb,
         {
           "data-slot": "switch-thumb",
-          className: "bg-background pointer-events-none block size-3.5 ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0.5"
+          className: "bg-background pointer-events-none block size-3.5 rounded-pill ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0.5"
         }
       )
     }
@@ -2375,12 +2423,12 @@ function Switch({ className, ...props }) {
 import { Link } from "@tanstack/react-router";
 import { jsx as jsx41, jsxs as jsxs25 } from "react/jsx-runtime";
 var wrapperClasses = cn(
-  "bg-muted text-muted-foreground",
+  "bg-muted text-muted-foreground rounded-control",
   "inline-flex w-fit items-center justify-center",
   "p-0.5 gap-0.5"
 );
 var baseClasses = cn(
-  "inline-flex items-center justify-center gap-1.5",
+  "inline-flex items-center justify-center gap-1.5 rounded-control",
   "px-3 py-2 h-9 touch:h-11 text-sm font-medium whitespace-nowrap",
   "hover:text-foreground",
   "focus-visible:border-ring focus-visible:ring-ring/50",
@@ -2388,7 +2436,7 @@ var baseClasses = cn(
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   "[&_svg:not([class*='size-'])]:size-3.5"
 );
-var activeClasses = "bg-background text-foreground";
+var activeClasses = "bg-background next:bg-card next:dark:bg-background text-foreground";
 function TabNav({ items, ariaLabel }) {
   return /* @__PURE__ */ jsx41("nav", { "aria-label": ariaLabel, className: wrapperClasses, children: items.map((item) => /* @__PURE__ */ jsxs25(
     Link,
@@ -2440,7 +2488,7 @@ function Table({
   wrapperClassName,
   ...props
 }) {
-  return /* @__PURE__ */ jsx42("div", { "data-slot": "table-wrapper", className: cn("w-full overflow-x-auto", wrapperClassName), children: /* @__PURE__ */ jsx42("table", { "data-slot": "table", className: cn("w-full border-collapse text-sm", className), ...props }) });
+  return /* @__PURE__ */ jsx42("div", { "data-slot": "table-wrapper", className: cn("w-full overflow-x-auto rounded-card", wrapperClassName), children: /* @__PURE__ */ jsx42("table", { "data-slot": "table", className: cn("w-full border-collapse text-sm", className), ...props }) });
 }
 function TableHeader({ className, ...props }) {
   return /* @__PURE__ */ jsx42("thead", { "data-slot": "table-header", className: cn("[&_tr]:border-b [&_tr]:border-border", className), ...props });
@@ -2481,7 +2529,7 @@ function TableHead({
     {
       "data-slot": "table-head",
       className: cn(
-        "px-3 py-2 font-semibold text-xs uppercase tracking-wider text-muted-foreground whitespace-nowrap",
+        "px-3 py-2 font-semibold text-xs uppercase tracking-wider next:normal-case next:tracking-normal text-muted-foreground whitespace-nowrap",
         ALIGN_CLASS[align],
         className
       ),
@@ -2514,8 +2562,9 @@ function SortableTableHead({
         onSort(sortKey);
       },
       className: cn(
-        "inline-flex w-full items-center gap-1 px-3 py-2 uppercase tracking-wider transition-colors hover:text-foreground",
-        "outline-none focus-visible:ring-1 focus-visible:ring-ring/50 touch:min-h-11",
+        "inline-flex w-full items-center gap-1 rounded-control px-3 py-2 uppercase tracking-wider next:normal-case next:tracking-normal",
+        "transition-colors hover:text-foreground",
+        "outline-none focus-visible:ring-1 focus-visible:ring-ring/50 next:-outline-offset-2! touch:min-h-11",
         align === "right" && "flex-row-reverse",
         align === "center" && "justify-center",
         isActive && "text-foreground"
@@ -2557,7 +2606,7 @@ function ExpandableRow({
                 onToggle();
               },
               className: cn(
-                "relative flex size-5 items-center justify-center outline-none",
+                "relative flex size-5 items-center justify-center rounded-control outline-none",
                 "focus-visible:ring-1 focus-visible:ring-ring/50",
                 "after:absolute after:-inset-2 touch:after:-inset-3"
               ),
@@ -2593,7 +2642,7 @@ function TabsList({ className, ...props }) {
     {
       "data-slot": "tabs-list",
       className: cn(
-        "bg-muted text-muted-foreground inline-flex w-fit items-center justify-center p-0.5 gap-0.5",
+        "bg-muted text-muted-foreground inline-flex w-fit items-center justify-center rounded-control p-0.5 gap-0.5",
         className
       ),
       ...props
@@ -2606,9 +2655,9 @@ function TabsTrigger({ className, ...props }) {
     {
       "data-slot": "tabs-trigger",
       className: cn(
-        "inline-flex items-center justify-center gap-1.5 px-3 py-2 h-9 touch:h-11 text-sm font-medium whitespace-nowrap transition-colors",
+        "inline-flex items-center justify-center gap-1.5 rounded-control px-3 py-2 h-9 touch:h-11 text-sm font-medium whitespace-nowrap transition-colors",
         "hover:text-foreground",
-        "data-[state=active]:bg-background data-[state=active]:text-foreground",
+        "data-[state=active]:bg-background next:data-[state=active]:bg-card next:dark:data-[state=active]:bg-background data-[state=active]:text-foreground",
         "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-1 outline-none",
         "disabled:pointer-events-none disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
@@ -2630,7 +2679,8 @@ function Textarea({ className, ...props }) {
     {
       "data-slot": "textarea",
       className: cn(
-        "border-border bg-white dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 rounded-none border px-2.5 py-2 text-base focus-visible:ring-1 aria-invalid:ring-1 placeholder:text-muted-foreground flex field-sizing-content min-h-16 w-full outline-none disabled:cursor-not-allowed disabled:opacity-50",
+        "border-border bg-white dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 rounded-control border px-2.5 py-2 text-base focus-visible:ring-1 aria-invalid:ring-1 placeholder:text-muted-foreground flex field-sizing-content min-h-16 w-full outline-none disabled:cursor-not-allowed disabled:opacity-50",
+        NEXT_FIELD,
         className
       ),
       ...props

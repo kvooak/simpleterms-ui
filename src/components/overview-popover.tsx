@@ -46,7 +46,11 @@ export function OverviewSection({
 }): React.JSX.Element {
   return (
     <div className="space-y-2 border-b border-border p-3 last:border-b-0">
-      {title !== undefined && <div className="text-sm uppercase tracking-wide text-muted-foreground">{title}</div>}
+      {title !== undefined && (
+        <div className="text-sm uppercase tracking-wide next:normal-case next:tracking-normal text-muted-foreground">
+          {title}
+        </div>
+      )}
       {children}
     </div>
   );
@@ -84,7 +88,7 @@ export function OverviewPopover({
           {badge !== undefined && <span className="text-muted-foreground tabular-nums">{badge}</span>}
         </StandardButton>
       </PopoverTrigger>
-      <PopoverContent align={align} className={cn('w-72 p-0', contentClassName)}>
+      <PopoverContent aria-label={label} align={align} className={cn('w-72 p-0', contentClassName)}>
         {children}
       </PopoverContent>
     </Popover>

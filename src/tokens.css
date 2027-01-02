@@ -8,6 +8,9 @@
  * theme.css imports it, so a consumer of the kit gets it without a second import. The dark
  * scheme is the class `.dark` on <html>. A plain page that follows the device instead copies the
  * `.dark` block into `@media (prefers-color-scheme: dark) { :root { ... } }`.
+ *
+ * Two looks: the classic one is the default, and <html data-look="next"> takes the values of the
+ * two blocks at the end of this file.
  */
 
 /* Light mode: warm off-white (a deliberate departure from authentic Gruvbox
@@ -29,6 +32,14 @@
   --motion-slow: 420ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* Shape and depth. The classic look is square and flat. */
+  --shape-control: 0px; /* buttons, fields, menu items, tabs */
+  --shape-card: 0px; /* panels, dialogs, popovers, menus, alerts */
+  --shape-sheet: 0px; /* the corners of a sheet that stand in the page */
+  --shape-pill: 0px; /* badges, counts, switches */
+  --shape-mark: 0px; /* the checkbox */
+  --depth-float: 0 0 #0000; /* what floats over the page */
+
   --background: #faf8f0; /* warm white  */
   --foreground: #3c3836; /* fg1         */
   --card: #f4f1e6; /* warm linen  */
@@ -37,6 +48,7 @@
   --popover-foreground: #3c3836;
   --primary: #83a598; /* bright-blue accent */
   --primary-foreground: #282828;
+  --primary-soft: #ece8db; /* the tint of what is chosen */
   --secondary: #ece8db; /* warm gray-1 */
   --secondary-foreground: #3c3836;
   --muted: #ece8db;
@@ -92,6 +104,7 @@
   --popover-foreground: #ebdbb2;
   --primary: #83a598; /* bright-blue accent */
   --primary-foreground: #282828;
+  --primary-soft: #504945; /* the tint of what is chosen */
   --secondary: #504945; /* bg2   */
   --secondary-foreground: #ebdbb2;
   --muted: #3c3836;
@@ -131,4 +144,87 @@
   --gb-aqua: #8ec07c;
   --gb-orange: #fe8019;
   --gb-gray: #a89984;
+}
+
+/* The second look, light: rounded, layered by tone, one soft shadow for what floats. Neutral stone
+   greys and white cards. Charts, --signal-* and --gb-* keep the values of their scheme. These two
+   blocks stand after .dark, which has the same specificity as the first of them. */
+[data-look='next'] {
+  --shape-control: 12px;
+  --shape-card: 18px;
+  --shape-sheet: 24px;
+  --shape-pill: 999px;
+  --shape-mark: 6px;
+  --depth-float:
+    0 10px 28px rgb(31 31 30 / 0.14),
+    0 1px 3px rgb(31 31 30 / 0.1);
+
+  --background: #f3f2ef;
+  --foreground: #1f1f1e;
+  --card: #ffffff;
+  --card-foreground: #1f1f1e;
+  --popover: #ffffff;
+  --popover-foreground: #1f1f1e;
+  --primary: #83a598;
+  --primary-foreground: #282828;
+  --primary-soft: #e6eeeb;
+  --secondary: #ebe9e5;
+  --secondary-foreground: #1f1f1e;
+  --muted: #ebe9e5;
+  --muted-foreground: #63605a;
+  --accent: #ebe9e5;
+  --accent-foreground: #1f1f1e;
+  --destructive: #cc241d;
+  --border: #e3e1dc;
+  --input: #8c8983;
+  --ring: #1f1f1e;
+  --surface-command-bar: #f8f7f5;
+  --surface-column: #f3f2ef;
+  --surface-dialog-header: #ffffff;
+  --sidebar: #f3f2ef;
+  --sidebar-foreground: #1f1f1e;
+  --sidebar-primary: #83a598;
+  --sidebar-primary-foreground: #282828;
+  --sidebar-accent: #e6e4df;
+  --sidebar-accent-foreground: #1f1f1e;
+  --sidebar-border: #e3e1dc;
+  --sidebar-ring: #1f1f1e;
+}
+
+/* The second look, dark. */
+[data-look='next'].dark {
+  --depth-float:
+    0 10px 28px rgb(0 0 0 / 0.55),
+    0 0 0 1px rgb(237 237 235 / 0.07);
+
+  --background: #141414;
+  --foreground: #ededeb;
+  --card: #1e1e1d;
+  --card-foreground: #ededeb;
+  --popover: #1e1e1d;
+  --popover-foreground: #ededeb;
+  --primary: #83a598;
+  --primary-foreground: #282828;
+  --primary-soft: #2c3633;
+  --secondary: #2a2a28;
+  --secondary-foreground: #ededeb;
+  --muted: #2a2a28;
+  --muted-foreground: #a8a5a0;
+  --accent: #2a2a28;
+  --accent-foreground: #ededeb;
+  --destructive: #fb4934;
+  --border: #30302e;
+  --input: #7d7a75;
+  --ring: #ededeb;
+  --surface-command-bar: #1a1a19;
+  --surface-column: #141414;
+  --surface-dialog-header: #1e1e1d;
+  --sidebar: #141414;
+  --sidebar-foreground: #ededeb;
+  --sidebar-primary: #83a598;
+  --sidebar-primary-foreground: #282828;
+  --sidebar-accent: #242423;
+  --sidebar-accent-foreground: #ededeb;
+  --sidebar-border: #2a2a28;
+  --sidebar-ring: #ededeb;
 }

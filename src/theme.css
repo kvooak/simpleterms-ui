@@ -14,12 +14,21 @@
 @custom-variant dark (&:is(.dark *));
 /* A screen pressed with a finger: controls grow to the 44 px a thumb needs (`touch:h-11`). */
 @custom-variant touch (@media (pointer: coarse));
+/* The second look, <html data-look="next">: for what differs in structure. What differs in a value
+   is a token (tokens.css). */
+@custom-variant next (&:where([data-look='next'], [data-look='next'] *));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-control: var(--shape-control);
+  --radius-card: var(--shape-card);
+  --radius-sheet: var(--shape-sheet);
+  --radius-pill: var(--shape-pill);
+  --radius-mark: var(--shape-mark);
+  --shadow-float: var(--depth-float);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -28,6 +37,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -76,7 +86,7 @@
 
 /* Sonner toast overrides — match brutalist theme */
 [data-sonner-toaster] {
-  --border-radius: 0px;
+  --border-radius: var(--shape-card);
   --normal-bg: var(--card);
   --normal-border: var(--border);
   --normal-text: var(--foreground);
@@ -148,6 +158,21 @@
   .card-elevated {
     box-shadow: none;
   }
+}
+
+/* The focus of the second look: one outline, in place of the ring the components draw. It stands
+   outside the layers so that no utility hides it. A control that fills a box which cuts at its edge
+   draws it inside itself (`next:-outline-offset-2!`). */
+[data-look='next'] :focus-visible,
+[data-look='next'] [data-slot='chip-input']:has(> input:focus-visible) {
+  --tw-ring-shadow: 0 0 #0000;
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+/* The chip field shows the focus of the input in it. */
+[data-look='next'] [data-slot='chip-input'] > input:focus-visible {
+  outline: none;
 }
 
 /* Quiet motion, off unless the page sets <html data-motion="quiet">. Colours then take

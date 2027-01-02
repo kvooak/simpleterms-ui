@@ -205,7 +205,7 @@ var badgeVariants = cva(
         default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
         secondary: "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
         destructive: "bg-destructive text-white next:dark:text-background focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
-        outline: "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
+        outline: "border-border text-foreground next:border-transparent next:bg-secondary [a]:hover:bg-muted [a]:hover:text-muted-foreground",
         // Solid variants use fixed faded-Gruvbox fills + cream text — emphatic
         // and legible on either canvas. Soft variants use the flipping --gb-*
         // tint tokens (see index.css) so a single class works in both themes.
@@ -1272,7 +1272,7 @@ function SelectTrigger({
     {
       "data-slot": "select-trigger",
       className: cn(
-        "border-border bg-white dark:bg-input/30 data-placeholder:text-muted-foreground dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 gap-1.5 rounded-control border h-10 touch:h-11 py-2 pr-2 pl-2.5 text-sm next:touch:text-base select-none focus-visible:ring-1 aria-invalid:ring-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4 flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "border-border bg-white dark:bg-input/30 data-placeholder:text-muted-foreground dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 gap-1.5 rounded-control border h-10 touch:h-11 py-2 pr-2 pl-2.5 text-sm select-none focus-visible:ring-1 aria-invalid:ring-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4 flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
         NEXT_FIELD,
         "next:dark:hover:bg-secondary",
         className

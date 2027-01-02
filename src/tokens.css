@@ -179,7 +179,7 @@
   --input: #8c8983;
   --ring: #1f1f1e;
   --surface-command-bar: #f8f7f5;
-  --surface-column: #f3f2ef;
+  --surface-column: #eae8e3; /* a tone under the page, so a sheet on it stands out */
   --surface-dialog-header: #ffffff;
   --sidebar: #f3f2ef;
   --sidebar-foreground: #1f1f1e;
@@ -212,12 +212,12 @@
   --muted-foreground: #a8a5a0;
   --accent: #2a2a28;
   --accent-foreground: #ededeb;
-  --destructive: #fb4934;
+  --destructive: #ff6453; /* reads at 4.9 to 1 on --secondary */
   --border: #30302e;
   --input: #7d7a75;
   --ring: #ededeb;
   --surface-command-bar: #1a1a19;
-  --surface-column: #141414;
+  --surface-column: #0d0d0d;
   --surface-dialog-header: #1e1e1d;
   --sidebar: #141414;
   --sidebar-foreground: #ededeb;

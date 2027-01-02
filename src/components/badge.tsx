@@ -13,7 +13,8 @@ const badgeVariants = cva(
         secondary: 'bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80',
         destructive:
           'bg-destructive text-white next:dark:text-background focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40',
-        outline: 'border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground',
+        outline:
+          'border-border text-foreground next:border-transparent next:bg-secondary [a]:hover:bg-muted [a]:hover:text-muted-foreground',
         // Solid variants use fixed faded-Gruvbox fills + cream text — emphatic
         // and legible on either canvas. Soft variants use the flipping --gb-*
         // tint tokens (see index.css) so a single class works in both themes.
